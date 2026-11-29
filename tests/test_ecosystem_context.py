@@ -90,6 +90,55 @@ class EcosystemHandler(unittest.IsolatedAsyncioTestCase):
             self.assertIn("Источник — Ecosystem, срез ", answer)
         self.assertEqual(self.requests, 5)
 
+    async def test_next_lesson_and_explicit_course_completions(self):
+        next_question = "Что мне изучать дальше?"
+        done_question = "Что я уже прошёл по нейробиологии?"
+        for question in (next_question, done_question):
+            answer = (await self.ask(question))["text"]
+            self.assertIn("разрешение", answer)
+            self.assertIn("Источник — Ecosystem, срез", answer)
+        current = {"id": "neuroscience", "title": "Нейробиология", "completedLessons": []}
+        self.study["progress"] = {
+            "activeCourseId": "math",
+            "nextLesson": {"id": "m2", "title": "Следующая тема"},
+            "courses": [{"id": "math", "title": "Математика", "completedLessons": [
+                {"id": "m1", "title": "Начало математики", "completedAt": "2026-01-01"}
+            ]}, current],
+        }
+        self.assertIn("Следующая тема", (await self.ask(next_question))["text"])
+        self.assertIn("пока нет отмеченных", (await self.ask(done_question))["text"])
+        current["completedLessons"].append({
+            "id": "n1", "title": "Учебный нейрон", "completedAt": "2026-01-02",
+        })
+        result = (await self.ask(done_question))["text"]
+        self.assertIn("Учебный нейрон", result)
+        self.assertNotIn("Начало математики", result)
+        self.assertNotIn("Тестовый урок", result)
+        self.study["progress"]["nextLesson"] = None
+        self.assertIn("нет рекомендованного", (await self.ask(next_question))["text"])
+
+    async def test_due_cards_distinguish_scopes_empty_and_scheduled(self):
+        question = "Есть ли карточки для повторения?"
+        self.study = {"cards": []}
+        self.assertIn("нет карточек с наступившим сроком", (await self.ask(question))["text"])
+        self.study = {}
+        self.assertIn("Чтение карточек выключено", (await self.ask(question))["text"])
+        for counts, expected in (
+            ({"total": 0, "due": 0}, "пока нет учебных карточек"),
+            ({"total": 4, "due": 0}, "ни у одной не наступил срок"),
+            ({"total": 4, "due": 2}, "пора повторить 2 из 4"),
+        ):
+            self.study["cardCounts"] = counts
+            answer = (await self.ask(question))["text"]
+            self.assertIn(expected, answer)
+            self.assertIn("Источник — Ecosystem, срез", answer)
+        self.study["cards"] = [{"front": "Пример"}]
+        answer = (await self.ask(question))["text"]
+        self.assertIn("Пример", answer)
+        self.assertIn("2 из 4", answer)
+        self.study["cardCounts"] = {"total": 2, "due": 3}
+        self.assertIn("нет свежего ответа", (await self.ask(question))["text"])
+
     async def test_revocation_empty_scopes_and_staleness(self):
         question = "Что мне сегодня повторить?"
         self.assertEqual(await self.ask(question, chat=1111), {})

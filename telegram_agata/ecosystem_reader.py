@@ -69,7 +69,9 @@ def intent(text):
     if question.startswith("/ecosystem "):
         return "study"
     if question in {"на чем я остановился", "на чем я остановилась", "что мне сегодня повторить",
-                    "объясни тему последнего урока"}:
+                    "объясни тему последнего урока", "что мне изучать дальше",
+                    "есть ли карточки для повторения", "что я уже прошел по нейробиологии",
+                    "что я уже прошла по нейробиологии"}:
         return "study"
     if "связ" in question and "заметк" in question and ("поняти" in question or "урок" in question):
         return "study"
@@ -81,11 +83,44 @@ def factual_answer(question, snapshot):
     study = snapshot["study"]
     lesson, result = study.get("lesson") or {}, study.get("result") or {}
     normalized = question.casefold().replace("ё", "е")
+    if "изучать дальше" in normalized or "по нейробиологии" in normalized:
+        if "progress" not in study:
+            return "Ecosystem не передал учебный прогресс. Проверь разрешение на чтение прогресса."
+        progress = study["progress"]
+        if "изучать дальше" in normalized:
+            next_lesson = progress["nextLesson"]
+            if next_lesson is None:
+                return "В текущем курсе сейчас нет рекомендованного следующего урока."
+            return "Следующий рекомендованный урок — «" + next_lesson["title"] + "»."
+        course = next((c for c in progress["courses"] if c["id"] == "neuroscience"), None)
+        if course is None:
+            return "В учебном снимке нет курса нейробиологии."
+        completed = course["completedLessons"]
+        if not completed:
+            return "По нейробиологии пока нет отмеченных завершёнными уроков."
+        return "По нейробиологии завершены:\n" + "\n".join(
+            f"• {lesson['title']} ({lesson['completedAt']})" for lesson in completed
+        )
     if "повтор" in normalized:
-        if "cards" not in study:
-            return "Чтение карточек выключено в Ecosystem."
-        cards = study["cards"][:6]
-        return ("На повторение:\n" + "\n".join("• " + c["front"] for c in cards)) if cards else "Сейчас нет карточек с наступившим сроком."
+        counts = study.get("cardCounts")
+        if counts is not None:
+            total, due = counts["total"], counts["due"]
+            if type(total) is not int or type(due) is not int or not 0 <= due <= total:
+                raise ValueError("Invalid Ecosystem card counts")
+            if not total:
+                return "В Ecosystem пока нет учебных карточек."
+            if not due:
+                return f"Карточек всего: {total}. Сейчас ни у одной не наступил срок повторения."
+            summary = f"Сейчас пора повторить {due} из {total} карточек."
+            if not study.get("cards"):
+                return summary
+        else:
+            if "cards" not in study:
+                return "Чтение карточек выключено в Ecosystem или источник не передал разрешённые данные."
+            if not study["cards"]:
+                return "Сейчас нет карточек с наступившим сроком."
+            summary = "На повторение:"
+        return summary + "\n" + "\n".join("• " + c["front"] for c in study["cards"][:6])
     if "связ" in normalized:
         if not lesson or not study.get("notes"):
             return "Для сравнения выберите заметку и разрешите чтение текущего урока."

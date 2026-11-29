@@ -406,6 +406,11 @@ class App:
             active_request.reset(token)
 
     async def owner_shortcut(self, text, item, surface):
+        from .ecosystem_reader import study_reply
+
+        study = await study_reply(self, text)
+        if study is not None:
+            return {"text": study}
         response = await project_reply(self, text, item, surface=surface)
         if response is not None:
             return response

@@ -1,0 +1,40 @@
+name: agata-osint-github
+services:
+  github:
+    build: .
+    image: agata-osint-github:scoped
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    volumes:
+      - platform:/data
+      - ./tls/server.key:/certs/server.key:ro
+      - ./tls/server.crt:/certs/server.crt:ro
+      - ./tls/ca.crt:/certs/ca.crt:ro
+    ports:
+      - "${TAILNET_IPV4:?dedicated Tailscale IP required}:19443:8080"
+    environment:
+      OSINT_ADMIN_PASSWORD: ${OSINT_ADMIN_PASSWORD:?initial platform password required}
+      OSINT_PUBLIC_ORIGIN: ${OSINT_PUBLIC_ORIGIN:?private HTTPS origin required}
+      OSINT_MAX_COLLECTORS: "1"
+      OSINT_COLLECTOR_CONCURRENCY: "1"
+      OSINT_WORKER_CONCURRENCY: "1"
+      OSINT_MAX_RETRIES: "0"
+      OSINT_MAX_FINDINGS: "12"
+      OSINT_QUEUE_LIMIT: "8"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    cpus: 0.75
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD","python","-c","import ssl; from urllib.request import urlopen; urlopen('https://127.0.0.1:8080/health/ready',context=ssl.create_default_context(cafile='/certs/ca.crt'),timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+    logging:
+      options: {max-size: "3m", max-file: "2"}
+volumes:
+  platform:

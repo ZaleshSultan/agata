@@ -1,0 +1,354 @@
+{
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "baseline_revision": "3383c9c64ac845e2bf84bee0a7fb52ee4a4e94e7",
+  "system_prompt": "Answer the question using only the supplied notes. Copy the shortest exact phrase from the notes that answers it. Return only that phrase, in its original language. If the notes do not answer the question, return UNKNOWN.",
+  "scoring": "Exact sequence of all Unicode word tokens after NFKC + casefold; punctuation ignored.",
+  "options": {
+    "num_gpu": 0,
+    "num_thread": 4,
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 32,
+    "num_ctx": 2048
+  },
+  "think": false,
+  "paid_model_calls": 0,
+  "paid_cost_usd": 0,
+  "results": {
+    "A": [
+      {
+        "case": 1,
+        "kind": "query",
+        "lang": "ru",
+        "question": "Какого цвета бумага для этикеток Маяк?",
+        "answer": "янтарной",
+        "context": [
+          "Выгрузка остатков Маяк использует формат Parquet.",
+          "Для Орбита резервная радиочастота равна 142 МГц.",
+          "Для коллекции Лён установлен припуск шва восемь миллиметров.",
+          "Инвентаризация Маяк начинается по средам в 07:15.",
+          "Для гонки Парус точка сбора находится у маяка Силт."
+        ],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 4403.05,
+        "input_tokens": 195,
+        "output_tokens": 2
+      },
+      {
+        "case": 12,
+        "kind": "paraphrase",
+        "lang": "ru",
+        "question": "Как называется светильник для теста стойкости цвета?",
+        "answer": "Aurora",
+        "context": [
+          "Бұлақ зертханасы сынама бөтелкесіне ақ жапсырма жапсырады.",
+          "Самал жылыжайында суару уақыты таңғы 06:40.",
+          "Для Орбита резервная радиочастота равна 142 МГц.",
+          "Для коллекции Лён установлен припуск шва восемь миллиметров.",
+          "Для гонки Парус точка сбора находится у маяка Силт."
+        ],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 1277.53,
+        "input_tokens": 221,
+        "output_tokens": 2
+      },
+      {
+        "case": 31,
+        "kind": "query",
+        "lang": "kk",
+        "question": "Самал тұқым үлгілерін қай сөреде сақтайды?",
+        "answer": "жасыл",
+        "context": [
+          "Самал жобасында тұқым үлгілері жасыл сөреде сақталады.",
+          "Самал тобы топырақ ылғалын «Тамшы» датчигімен өлшейді.",
+          "Самал жылыжайында суару уақыты таңғы 06:40.",
+          "Сигнал финиша Парус подают фиолетовым флагом.",
+          "Ledger item 4eba0bb490e5 received; pallet 0223 released at depot delta."
+        ],
+        "response": "Самал жобасында",
+        "correct": false,
+        "latency_ms": 1975.53,
+        "input_tokens": 254,
+        "output_tokens": 10
+      },
+      {
+        "case": 42,
+        "kind": "paraphrase",
+        "lang": "kk",
+        "question": "Су зерттеушілерінің көлігі тоқтайтын жер қалай аталады?",
+        "answer": "Қамыс",
+        "context": [
+          "The Reed ensemble tunes its oboe to 442 hertz.",
+          "Ledger item 10c5b3dde19f received; pallet 0208 released at depot delta.",
+          "Ledger item 421163944a12 received; pallet 0117 released at depot delta.",
+          "Ledger item ed1f534b6cb9 received; pallet 0107 released at depot delta.",
+          "Ledger item 8ad8d6a118d2 received; pallet 0065 released at depot delta."
+        ],
+        "response": "delta",
+        "correct": false,
+        "latency_ms": 1385.37,
+        "input_tokens": 238,
+        "output_tokens": 2
+      },
+      {
+        "case": 61,
+        "kind": "query",
+        "lang": "en",
+        "question": "Which file format does the Willow kiln controller record?",
+        "answer": "CBOR",
+        "context": [
+          "The Willow kiln controller records each firing as a CBOR file.",
+          "Қоңыр шеберханасы балшықты 940 градуста күйдіреді.",
+          "The Willow workshop keeps replacement hinges in drawer Opal.",
+          "Кварц хранит журналы диагностики девять суток.",
+          "Қоңыр ыдыстарының таңбасы — қос шеңбер."
+        ],
+        "response": "CBOR",
+        "correct": true,
+        "latency_ms": 2311.27,
+        "input_tokens": 193,
+        "output_tokens": 3
+      },
+      {
+        "case": 72,
+        "kind": "paraphrase",
+        "lang": "en",
+        "question": "How are the survey aircraft routes saved?",
+        "answer": "GeoJSON",
+        "context": [
+          "Kestrel survey flights begin at the East Gate.",
+          "The Glacier sample manifest is signed by Rowan.",
+          "Copper invoice numbers begin with the prefix ZEL.",
+          "The Copper returns desk closes at 16:35.",
+          "The Kestrel altitude alarm sounds at 83 metres."
+        ],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 813.25,
+        "input_tokens": 144,
+        "output_tokens": 2
+      }
+    ],
+    "B": [
+      {
+        "case": 1,
+        "kind": "query",
+        "lang": "ru",
+        "question": "Какого цвета бумага для этикеток Маяк?",
+        "answer": "янтарной",
+        "context": [
+          "Для проекта Маяк складские этикетки печатаем на янтарной бумаге.",
+          "Выгрузка остатков Маяк использует формат Parquet.",
+          "Инвентаризация Маяк начинается по средам в 07:15.",
+          "Для гонки Парус точка сбора находится у маяка Силт."
+        ],
+        "response": "янтарной",
+        "correct": true,
+        "latency_ms": 1073.28,
+        "input_tokens": 173,
+        "output_tokens": 4
+      },
+      {
+        "case": 12,
+        "kind": "paraphrase",
+        "lang": "ru",
+        "question": "Как называется светильник для теста стойкости цвета?",
+        "answer": "Aurora",
+        "context": [],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 326.0,
+        "input_tokens": 89,
+        "output_tokens": 2
+      },
+      {
+        "case": 31,
+        "kind": "query",
+        "lang": "kk",
+        "question": "Самал тұқым үлгілерін қай сөреде сақтайды?",
+        "answer": "жасыл",
+        "context": [
+          "Самал жобасында тұқым үлгілері жасыл сөреде сақталады.",
+          "Самал жылыжайында суару уақыты таңғы 06:40.",
+          "Самал тобы топырақ ылғалын «Тамшы» датчигімен өлшейді."
+        ],
+        "response": "Самал жобасында",
+        "correct": false,
+        "latency_ms": 1267.52,
+        "input_tokens": 207,
+        "output_tokens": 10
+      },
+      {
+        "case": 42,
+        "kind": "paraphrase",
+        "lang": "kk",
+        "question": "Су зерттеушілерінің көлігі тоқтайтын жер қалай аталады?",
+        "answer": "Қамыс",
+        "context": [],
+        "response": "тоқтайтын",
+        "correct": false,
+        "latency_ms": 645.1,
+        "input_tokens": 107,
+        "output_tokens": 6
+      },
+      {
+        "case": 61,
+        "kind": "query",
+        "lang": "en",
+        "question": "Which file format does the Willow kiln controller record?",
+        "answer": "CBOR",
+        "context": [
+          "The Willow kiln controller records each firing as a CBOR file.",
+          "Reed rehearsal recordings stay on disk for eleven days.",
+          "The Willow workshop keeps replacement hinges in drawer Opal.",
+          "Willow glazes are mixed with distilled water at room temperature."
+        ],
+        "response": "CBOR",
+        "correct": true,
+        "latency_ms": 710.67,
+        "input_tokens": 137,
+        "output_tokens": 3
+      },
+      {
+        "case": 72,
+        "kind": "paraphrase",
+        "lang": "en",
+        "question": "How are the survey aircraft routes saved?",
+        "answer": "GeoJSON",
+        "context": [
+          "Kestrel survey flights begin at the East Gate."
+        ],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 303.51,
+        "input_tokens": 93,
+        "output_tokens": 2
+      }
+    ],
+    "C-live": [
+      {
+        "case": 1,
+        "kind": "query",
+        "lang": "ru",
+        "question": "Какого цвета бумага для этикеток Маяк?",
+        "answer": "янтарной",
+        "context": [
+          "Для проекта Маяк складские этикетки печатаем на янтарной бумаге.",
+          "Выгрузка остатков Маяк использует формат Parquet.",
+          "Для гонки Парус точка сбора находится у маяка Силт.",
+          "Инвентаризация Маяк начинается по средам в 07:15.",
+          "Для Орбита резервная радиочастота равна 142 МГц."
+        ],
+        "response": "янтарной",
+        "correct": true,
+        "latency_ms": 894.4,
+        "input_tokens": 200,
+        "output_tokens": 4
+      },
+      {
+        "case": 12,
+        "kind": "paraphrase",
+        "lang": "ru",
+        "question": "Как называется светильник для теста стойкости цвета?",
+        "answer": "Aurora",
+        "context": [
+          "Для Орбита резервная радиочастота равна 142 МГц.",
+          "Для коллекции Лён установлен припуск шва восемь миллиметров.",
+          "Для проекта Маяк складские этикетки печатаем на янтарной бумаге.",
+          "Для гонки Парус точка сбора находится у маяка Силт."
+        ],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 939.18,
+        "input_tokens": 181,
+        "output_tokens": 2
+      },
+      {
+        "case": 31,
+        "kind": "query",
+        "lang": "kk",
+        "question": "Самал тұқым үлгілерін қай сөреде сақтайды?",
+        "answer": "жасыл",
+        "context": [
+          "Самал жобасында тұқым үлгілері жасыл сөреде сақталады.",
+          "Самал жылыжайында суару уақыты таңғы 06:40.",
+          "Бұлақ экспедициясының қайығы Қамыс айлағына байланады.",
+          "Самал тобы топырақ ылғалын «Тамшы» датчигімен өлшейді."
+        ],
+        "response": "Тамшы",
+        "correct": false,
+        "latency_ms": 1041.85,
+        "input_tokens": 242,
+        "output_tokens": 5
+      },
+      {
+        "case": 42,
+        "kind": "paraphrase",
+        "lang": "kk",
+        "question": "Су зерттеушілерінің көлігі тоқтайтын жер қалай аталады?",
+        "answer": "Қамыс",
+        "context": [
+          "Кварц хранит журналы диагностики девять суток.",
+          "Самал жылыжайында суару уақыты таңғы 06:40.",
+          "Бұлақ бекеті судың сынамасын сейсенбі күні алады."
+        ],
+        "response": "Сейсенбі",
+        "correct": false,
+        "latency_ms": 2058.78,
+        "input_tokens": 187,
+        "output_tokens": 6
+      },
+      {
+        "case": 61,
+        "kind": "query",
+        "lang": "en",
+        "question": "Which file format does the Willow kiln controller record?",
+        "answer": "CBOR",
+        "context": [
+          "The Willow kiln controller records each firing as a CBOR file.",
+          "Reed rehearsal recordings stay on disk for eleven days.",
+          "The Willow workshop keeps replacement hinges in drawer Opal.",
+          "Willow glazes are mixed with distilled water at room temperature."
+        ],
+        "response": "CBOR",
+        "correct": true,
+        "latency_ms": 140.07,
+        "input_tokens": 137,
+        "output_tokens": 3
+      },
+      {
+        "case": 72,
+        "kind": "paraphrase",
+        "lang": "en",
+        "question": "How are the survey aircraft routes saved?",
+        "answer": "GeoJSON",
+        "context": [
+          "Kestrel survey flights begin at the East Gate."
+        ],
+        "response": "UNKNOWN",
+        "correct": false,
+        "latency_ms": 86.22,
+        "input_tokens": 93,
+        "output_tokens": 2
+      }
+    ]
+  },
+  "working_tree_source_sha256": "28c9808e4a4a17138ace5cadc44c60d8608859e543c4101b658c8feeed84cbaf",
+  "score": {
+    "A": {
+      "correct": 1,
+      "total": 6
+    },
+    "B": {
+      "correct": 2,
+      "total": 6
+    },
+    "C-live": {
+      "correct": 2,
+      "total": 6
+    }
+  }
+}

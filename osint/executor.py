@@ -15,11 +15,12 @@ class Executor:
         context.errors.extend(outcome.errors)
         for evidence in outcome.evidence: context.add_evidence(evidence)
         ids: list[str] = []
+        canonical_ids = {}
         for entity in outcome.entities:
             merged, created = self._deduplicator.merge(context.entities, entity)
+            canonical_ids[entity.id] = merged.id
             if created: ids.append(merged.id)
         for observation in outcome.observations:
-            # Collector-generated entities may be deduplicated, so keep an
-            # observation only when its source entity survived the merge.
+            observation.subject_id = canonical_ids.get(observation.subject_id, observation.subject_id)
             if observation.subject_id in context.entities: context.add_observation(observation)
         return ids

@@ -8,6 +8,7 @@ import threading
 from typing import Any
 
 import config
+from .adblock import launch_options
 
 logger = logging.getLogger(__name__)
 
@@ -52,12 +53,15 @@ class BrowserManager:
                     "--autoplay-policy=no-user-gesture-required",
                     "--disable-blink-features=AutomationControlled",
                 ]
+                extension = launch_options()
+                chromium_args.extend(extension.pop("args", []))
 
                 try:
                     self._context = await self._playwright.chromium.launch_persistent_context(
                         user_data_dir=str(profile_path),
                         headless=config.BROWSER_HEADLESS,
                         args=chromium_args,
+                        **extension,
                         user_agent=(
                             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
@@ -67,16 +71,19 @@ class BrowserManager:
                     logger.info("[BROWSER] persistent Chromium context started at %s (headless=%s)", profile_path, config.BROWSER_HEADLESS)
                 except Exception as p_exc:
                     logger.warning("[BROWSER] persistent context fallback: %s", p_exc)
-                    self._browser = await self._playwright.chromium.launch(
+                    # Chromium needs a persistent context to load extensions, including
+                    # when another AGATA process already owns the primary profile.
+                    self._context = await self._playwright.chromium.launch_persistent_context(
+                        user_data_dir="",
                         headless=config.BROWSER_HEADLESS,
                         args=chromium_args,
-                    )
-                    self._context = await self._browser.new_context(
+                        **extension,
                         user_agent=(
                             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
                         )
                     )
+                    self._browser = getattr(self._context, "browser", None)
                     logger.info("[BROWSER] standard Chromium context started (headless=%s)", config.BROWSER_HEADLESS)
 
                 self._context.set_default_timeout(config.BROWSER_TIMEOUT_MS)
@@ -170,6 +177,16 @@ class BrowserManager:
 
         self._general_page.on("close", on_gen_close)
         return self._general_page
+
+    async def open_owner_page(self, url: str) -> None:
+        """Open a visible page in the same AGATA profile used for YouTube."""
+        page = await self.get_page()
+        try:
+            await page.goto(url, wait_until="commit", timeout=config.BROWSER_TIMEOUT_MS)
+            await page.bring_to_front()
+        except Exception:
+            await page.close()
+            raise
 
     async def get_page(self) -> Any:
         """Return a tracked page, closing the oldest pages before exceeding the cap."""
@@ -282,5 +299,9 @@ def run_browser_coro(coro: Any, timeout: float = 45.0) -> Any:
         return coro
 
     future = asyncio.run_coroutine_threadsafe(coro, loop)
-    return future.result(timeout=timeout)
+    try:
+        return future.result(timeout=timeout)
+    except TimeoutError:
+        future.cancel()
+        raise
 

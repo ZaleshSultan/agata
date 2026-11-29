@@ -144,12 +144,7 @@ class MediaSession:
         except Exception as exc:
             logger.warning("[MEDIA SESSION] Play execution exception: %s", exc)
 
-        # Allow player a moment to start buffering and streaming
-        await asyncio.sleep(1.2)
-
-        # Sample playback properties from DOM
-        dom_state = await page.evaluate(
-            """() => {
+        sample = """() => {
                 const video = document.querySelector('video');
                 if (!video) return null;
                 return {
@@ -159,9 +154,22 @@ class MediaSession:
                     muted: video.muted,
                     readyState: video.readyState,
                     ended: video.ended,
+                    ad: !!document.querySelector('.html5-video-player.ad-showing'),
                 };
             }"""
-        )
+        start = await page.evaluate(sample)
+        # Buffering or an advertisement can precede the requested recording.
+        dom_state = None
+        advancing = False
+        for _ in range(5):
+            await asyncio.sleep(1.2)
+            dom_state = await page.evaluate(sample)
+            if start and dom_state and not (start.get("ad") or dom_state.get("ad") or
+                                           dom_state.get("paused", True) or dom_state.get("ended")):
+                advancing = float(dom_state.get("currentTime", 0)) - float(start.get("currentTime", 0)) > 0.1
+                if advancing:
+                    break
+            start = dom_state
 
         if not dom_state:
             self.status.verification = "failed"
@@ -179,7 +187,7 @@ class MediaSession:
         self.status.duration = duration
         self.status.muted = muted
 
-        if not is_paused or current_time > 0:
+        if advancing:
             if muted:
                 self.status.verification = "playback_verified_audio_unknown"
             else:
@@ -277,7 +285,7 @@ class MediaSession:
         self.status.muted = muted
 
         # 7. Verification: playback really moves if t1 > t0 or (t1 > 0.2 and is_playing_dom)
-        playback_advancing = (t1 > t0) or (t1 > 0.2 and is_playing_dom)
+        playback_advancing = t1 - t0 > 0.1
 
         if playback_advancing and is_playing_dom:
             self.status.playing = True
@@ -413,25 +421,37 @@ class MediaSession:
             return False
 
     async def stop(self) -> bool:
-        """Stop playback and rewind position to 0."""
+        """Stop the managed player and rewind recordings that have a duration."""
         if self.page is None or self.page.is_closed():
             return False
 
         try:
-            await self.page.evaluate(
-                """() => {
+            position = await self.page.evaluate(
+                """async () => {
                     const media = document.querySelector('video, audio');
                     if (media) {
                         media.pause();
-                        media.currentTime = 0;
+                        if (Number.isFinite(media.duration) && media.seekable.length) {
+                            media.currentTime = media.seekable.start(0);
+                        }
+                        return media.paused ? media.currentTime : null;
                     }
-                    const scBtn = document.querySelector('.playControl.playing');
-                    if (scBtn) scBtn.click();
+                    const control = document.querySelector('.playControl');
+                    if (!control) return null;
+                    if (control.classList.contains('playing')) {
+                        control.click();
+                        for (let i = 0; i < 10 && control.classList.contains('playing'); i++) {
+                            await new Promise(resolve => setTimeout(resolve, 50));
+                        }
+                    }
+                    return control.isConnected && !control.classList.contains('playing') ? 0 : null;
                 }"""
             )
+            if position is None:
+                return False
             self.status.playing = False
-            self.status.current_time = 0.0
-            logger.info("[MEDIA SESSION] Stopped playback and rewound to 0")
+            self.status.current_time = float(position)
+            logger.info("[MEDIA SESSION] Stopped playback")
             return True
         except Exception as exc:
             logger.warning("[MEDIA SESSION] Stop failed: %s", exc)

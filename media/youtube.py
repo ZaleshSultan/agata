@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from urllib.parse import quote_plus
+import re
+from urllib.parse import parse_qs, quote_plus, urlsplit
 from typing import Any
 
 from browser.manager import BrowserManager, get_browser_manager
@@ -44,7 +45,9 @@ class YouTubeProvider(MediaProvider):
 
             # Wait briefly for video items to appear
             try:
-                await page.wait_for_selector("a#video-title, ytd-video-renderer", timeout=5000)
+                await page.wait_for_function("""() => [...document.querySelectorAll(
+                    'a#video-title[href*="/watch?v="], a.yt-lockup-view-model__title[href*="/watch?v="]'
+                )].some(a => a.title?.trim() || a.textContent?.trim())""", timeout=9000)
             except Exception:
                 pass
 
@@ -91,7 +94,7 @@ class YouTubeProvider(MediaProvider):
 
                     // Fallback to basic video title tags if ytd-video-renderer is not present
                     if (items.length === 0) {
-                        const titleElements = document.querySelectorAll('a#video-title');
+                        const titleElements = document.querySelectorAll('a#video-title, a.yt-lockup-view-model__title');
                         for (const el of titleElements) {
                             const href = el.getAttribute('href');
                             const title = el.getAttribute('title') || el.innerText?.trim();
@@ -114,9 +117,14 @@ class YouTubeProvider(MediaProvider):
             )
 
             for i, it in enumerate(raw_items):
+                link = urlsplit(it["href"])
+                video = parse_qs(link.query).get("v", [""])[0]
+                if (link.scheme != "https" or link.hostname not in {"youtube.com", "www.youtube.com"}
+                        or link.path != "/watch" or not re.fullmatch(r"[\w-]{11}", video, re.ASCII)):
+                    continue
                 results.append(
                     MediaResult(
-                        url=it["href"],
+                        url=f"https://www.youtube.com/watch?v={video}",
                         title=it["title"],
                         channel=it.get("channel", ""),
                         verified_channel=it.get("verified", False),

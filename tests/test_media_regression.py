@@ -262,12 +262,14 @@ class MediaRegressionTests(unittest.TestCase):
         mock_page.goto = AsyncMock()
         mock_page.wait_for_selector = AsyncMock()
 
-        # Mock DOM evaluation return values
+        positions = iter((13.3, 14.5))
         async def _mock_evaluate(script: str, *args):
+            if "media.seekable" in script:
+                return 0.0
             if "currentTime" in script:
                 return {
                     "paused": False,
-                    "currentTime": 14.5,
+                    "currentTime": next(positions, 14.5),
                     "duration": 210.0,
                     "muted": False,
                 }
@@ -316,12 +318,13 @@ class MediaRegressionTests(unittest.TestCase):
         mock_page.goto = AsyncMock()
         mock_page.wait_for_selector = AsyncMock()
 
+        positions = iter((4.0, 5.2))
         async def _mock_evaluate(script: str, *args):
             if "isPlayingClass" in script:
                 return {
                     "isPlayingClass": True,
                     "audioPaused": False,
-                    "currentTime": 5.2,
+                    "currentTime": next(positions),
                     "duration": 180.0,
                     "muted": False,
                 }

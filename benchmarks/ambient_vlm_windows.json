@@ -1,0 +1,424 @@
+[
+  {
+    "model": "qwen3-vl:2b",
+    "digest": "0635d9d857d497aeadba3d7d27485746c50554446f9f6ec01ef39788221adbe8",
+    "ollama_version": "0.33.3",
+    "other_models_resident_before_run": [
+      "nomic-embed-text:latest"
+    ],
+    "correct_fields": 34,
+    "total_fields": 36,
+    "cold_seconds": 7.424,
+    "median_warm_seconds": 0.997,
+    "peak_ollama_rss_mib": 3458,
+    "baseline_ollama_rss_mib": 1399,
+    "mean_ollama_machine_cpu_pct": 7.1,
+    "peak_system_vram_mib": 2859,
+    "ollama_model_vram_mib": 1658,
+    "fixtures": [
+      {
+        "fixture": 0,
+        "seconds": 7.424,
+        "load_seconds": 6.047,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 1,
+        "seconds": 1.04,
+        "load_seconds": 0.003,
+        "expected": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 2,
+        "seconds": 0.997,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 3,
+        "seconds": 1.065,
+        "load_seconds": 0.003,
+        "expected": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 4,
+        "seconds": 0.997,
+        "load_seconds": 0.003,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "absent"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 2
+      },
+      {
+        "fixture": 5,
+        "seconds": 0.96,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 0,
+        "seconds": 0.4,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 1,
+        "seconds": 0.392,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 2,
+        "seconds": 0.389,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 3,
+        "seconds": 0.406,
+        "load_seconds": 0.003,
+        "expected": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 4,
+        "seconds": 0.389,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "absent"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 2
+      },
+      {
+        "fixture": 5,
+        "seconds": 0.377,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      }
+    ]
+  },
+  {
+    "model": "qwen3-vl:4b",
+    "digest": "a1b29c246319cdcb1f3842f36d29f198f737c0cf516ba1bcba34b1b974e87980",
+    "ollama_version": "0.33.3",
+    "other_models_resident_before_run": [
+      "nomic-embed-text:latest"
+    ],
+    "correct_fields": 34,
+    "total_fields": 36,
+    "cold_seconds": 10.459,
+    "median_warm_seconds": 1.629,
+    "peak_ollama_rss_mib": 3664,
+    "baseline_ollama_rss_mib": 1843,
+    "mean_ollama_machine_cpu_pct": 7.0,
+    "peak_system_vram_mib": 4089,
+    "ollama_model_vram_mib": 3075,
+    "fixtures": [
+      {
+        "fixture": 0,
+        "seconds": 10.459,
+        "load_seconds": 8.027,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 1,
+        "seconds": 1.979,
+        "load_seconds": 0.007,
+        "expected": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 2,
+        "seconds": 1.66,
+        "load_seconds": 0.003,
+        "expected": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 3,
+        "seconds": 1.629,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 4,
+        "seconds": 1.545,
+        "load_seconds": 0.003,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "absent"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 2
+      },
+      {
+        "fixture": 5,
+        "seconds": 1.509,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 0,
+        "seconds": 0.674,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 1,
+        "seconds": 0.645,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": true,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 2,
+        "seconds": 0.693,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": true,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 3,
+        "seconds": 0.63,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "observed": {
+          "person": false,
+          "door_open": true,
+          "box": "right"
+        },
+        "correct": 3
+      },
+      {
+        "fixture": 4,
+        "seconds": 0.769,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "absent"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 2
+      },
+      {
+        "fixture": 5,
+        "seconds": 0.677,
+        "load_seconds": 0.002,
+        "expected": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "observed": {
+          "person": false,
+          "door_open": false,
+          "box": "left"
+        },
+        "correct": 3
+      }
+    ]
+  }
+]

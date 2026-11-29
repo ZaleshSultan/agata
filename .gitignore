@@ -10,6 +10,9 @@ data/*.db
 data/working_memory.md
 data/browser_profile/
 data/tts_cache/
+data/lifeos-study-coach.sqlite3*
+.env
+.env.local
 
 # Модели TTS (тяжёлые бинарники, не для git)
 models/*.onnx
@@ -25,3 +28,22 @@ temp_output.wav
 
 # Windows
 Thumbs.db
+
+# Private Telegram runtime (normally stored outside this checkout)
+.agata-*/
+.env
+.env.*
+!.env.example
+data/*
+!data/.gitkeep
+**/tdlib/
+**/backups/
+**/media-private/
+**/investigations/
+*.sqlite3*
+*.db-wal
+*.db-shm
+accounts.json
+seed.json
+settings.json
+td-key

@@ -16,6 +16,7 @@ from agent import Agent
 import config
 import stt
 import tts
+from voice_interrupt import listen_during_reply
 from tools.reminder import ensure_reminders_table
 
 # Настройка логирования
@@ -45,16 +46,23 @@ def main() -> None:
     except Exception as tts_start_exc:
         logger.warning("[TTS] Предварительный запуск TTS завершился с предупреждением: %s", tts_start_exc)
 
+    followup = None
     while True:
         try:
-            print("\nНажмите ENTER для записи с микрофона (или введите текст вручную для консольного ввода):")
-            user_input = input("> ").strip()
-
-            if user_input:
+            if followup:
+                text, followup = followup, None
+                voice_turn = True
+                print(f"[Вы (голос)]: {text}")
+            else:
+                print("\nENTER для записи или введите текст. Во время голосового ответа можно сказать «Стоп» или «Подожди, я про завтра».")
+                user_input = input("> ").strip()
+                voice_turn = not user_input
+                text = None
+            if text is None and not voice_turn:
                 # Введён текст напрямую (для удобства отладки без микрофона)
                 text = user_input
                 print(f"[Вы (текст)]: {text}")
-            else:
+            elif text is None:
                 # Нажат Enter -> Запись с микрофона
                 text = stt.record_and_transcribe()
                 if not text:
@@ -71,6 +79,8 @@ def main() -> None:
             # Озвучивание через TTS (асинхронно, не блокирует цикл действий)
             try:
                 tts.enqueue(answer)
+                if voice_turn:
+                    followup = listen_during_reply(answer, tts, stt)
             except Exception as tts_exc:
                 logger.error("[TTS] Ошибка при постановке ответа в очередь TTS: %s", tts_exc)
 

@@ -13,7 +13,7 @@ from queue import Queue, Empty, Full
 from typing import Optional
 
 import config
-from tts.base import BaseTTSEngine
+from tts.base import BaseTTSEngine, playback_active, playback_cancelled
 
 logger = logging.getLogger(__name__)
 
@@ -107,6 +107,8 @@ class TTSManager:
         self._queue: Queue[Any] = Queue(maxsize=config.TTS_QUEUE_MAX_SIZE)
         self._worker: threading.Thread | None = None
         self._lock = threading.Lock()
+        self._turn = threading.Event()
+        self._audible = threading.Event()
         self._is_speaking: bool = False
         self._last_finish_time: float = 0.0
         self._started: bool = False
@@ -171,8 +173,10 @@ class TTSManager:
 
         try:
             # Store tuple of (text, enqueue_timestamp)
-            item = (clean_text, time.perf_counter())
-            self._queue.put(item, timeout=5.0)
+            with self._lock:
+                if not self._started:
+                    return
+                self._queue.put_nowait((clean_text, time.perf_counter(), self._turn))
             logger.info(
                 "[TTS QUEUE] enqueued (%d in queue): '%s'",
                 self._queue.qsize(),
@@ -183,6 +187,14 @@ class TTSManager:
         except Exception as q_exc:
             logger.error("[TTS QUEUE] Ошибка добавления в очередь: %s", q_exc)
 
+
+    def _discard_pending(self) -> None:
+        while True:
+            try:
+                self._queue.get_nowait()
+            except Empty:
+                return
+            self._queue.task_done()
 
     def speak(self, text: str) -> None:
         """Совместимость: поставить текст в очередь и дождаться окончания."""
@@ -215,7 +227,20 @@ class TTSManager:
     def is_speaking(self) -> bool:
         """Проверить, воспроизводит ли TTS текст в данный момент."""
         with self._lock:
-            return self._is_speaking or not self._queue.empty()
+            with self._queue.mutex:
+                return self._is_speaking or self._queue.unfinished_tasks > 0
+
+    def interrupt(self) -> None:
+        """Cancel current audio and queued phrases while keeping the worker reusable."""
+        with self._lock:
+            if not self._started:
+                return
+            self._turn.set()
+            self._turn = threading.Event()
+            self._discard_pending()
+
+    def is_playing(self) -> bool:
+        return self._audible.is_set()
 
     def get_last_tts_finish_time(self) -> float:
         """Получить unix timestamp окончания последнего TTS-воспроизведения."""
@@ -275,9 +300,9 @@ class TTSManager:
                 break
 
             if isinstance(item, tuple):
-                text, enqueued_at = item
+                text, enqueued_at, turn = item
             else:
-                text, enqueued_at = item, time.perf_counter()
+                text, enqueued_at, turn = item, time.perf_counter(), self._turn
 
             with self._lock:
                 self._is_speaking = True
@@ -286,7 +311,14 @@ class TTSManager:
             try:
                 request_start = time.perf_counter()
                 logger.info("[TTS] speaking: '%s'", text[:80])
-                self._engine.synthesize_and_play(text)
+                token = playback_cancelled.set(turn)
+                active_token = playback_active.set(self._audible)
+                try:
+                    if not turn.is_set():
+                        self._engine.synthesize_and_play(text)
+                finally:
+                    playback_active.reset(active_token)
+                    playback_cancelled.reset(token)
                 synth_play_ms = (time.perf_counter() - request_start) * 1000.0
                 logger.info(
                     "[PERF] tts_queue_latency_ms=%.1fms tts_playback_latency_ms=%.1fms phrase='%s'",

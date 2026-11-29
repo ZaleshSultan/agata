@@ -7,6 +7,10 @@ def test_normalization_and_target_type() -> None:
     assert normalize("@Neo_Sultan", EntityType.USERNAME) == "neo_sultan"
     assert normalize("HTTPS://Example.COM/A/?q=1", EntityType.WEBSITE) == "https://example.com/A"
     assert infer_target_type("user@example.com") is EntityType.EMAIL
+    assert infer_target_type("192.0.2.10") is EntityType.IP
+    assert infer_target_type("+1 202 555‑0143") is EntityType.PHONE
+    assert infer_target_type("+123") is EntityType.PHONE
+    assert normalize("00 1 (202) 555-0143", EntityType.PHONE) == "+12025550143"
 
 
 def test_deduplication_merges_evidence_not_identity() -> None:

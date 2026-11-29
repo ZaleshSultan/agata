@@ -15,7 +15,7 @@ class Planner:
             EntityType.EMAIL: ["email", "web"],
             EntityType.DOMAIN: ["domain", "web"],
             EntityType.WEBSITE: ["domain", "web"],
-            EntityType.PHONE: ["web"],
+            EntityType.PHONE: ["phone"],
             EntityType.IMAGE: ["image_metadata", "image_visual"],
         }
         names = playbooks.get(entity_type, ["web"])

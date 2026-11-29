@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 import config
-from tts.base import BaseTTSEngine
+from tts.base import BaseTTSEngine, audible_output, playback_cancelled
 
 logger = logging.getLogger(__name__)
 
@@ -342,23 +342,38 @@ class XTTSEngine(BaseTTSEngine):
         """Воспроизвести WAV bytes из памяти напрямую."""
         import io
         import soundfile as sf
-        import sounddevice as sd
-
         with io.BytesIO(wav_bytes) as bio:
             data, samplerate = sf.read(bio, dtype="float32")
-        sd.play(data, samplerate)
-        sd.wait()
+        XTTSEngine._play_samples(data, samplerate)
 
     @staticmethod
     def _play_audio(wav_path: str) -> None:
         """Воспроизвести WAV файл через sounddevice."""
-        import numpy as np
         import soundfile as sf
-        import sounddevice as sd
 
         data, samplerate = sf.read(wav_path, dtype="float32")
-        sd.play(data, samplerate)
-        sd.wait()  # Блокирует до окончания воспроизведения
+        XTTSEngine._play_samples(data, samplerate)
+
+    @staticmethod
+    @audible_output()
+    def _play_samples(data, samplerate) -> None:
+        import sounddevice as sd
+
+        cancel = playback_cancelled.get()
+        if cancel is None:
+            sd.play(data, samplerate, blocking=True)
+            return
+        if cancel.is_set():
+            return
+        # A private output stream allows cancelling only this utterance.
+        channels = 1 if data.ndim == 1 else data.shape[1]
+        with sd.OutputStream(samplerate=samplerate, channels=channels, dtype="float32") as stream:
+            step = max(1, samplerate // 50)
+            for offset in range(0, len(data), step):
+                if cancel.is_set():
+                    stream.abort()
+                    break
+                stream.write(data[offset:offset + step])
 
     def shutdown(self) -> None:
         """Освободить ресурсы XTTS модели."""

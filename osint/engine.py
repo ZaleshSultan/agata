@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import Any
 
 import config
-from osint.collectors import DomainCollector, EmailCollector, GitHubCollector, UsernameCollector, WebCollector, XCollector
+from osint.collectors import DomainCollector, EmailCollector, GitHubCollector, PhoneCollector, UsernameCollector, WebCollector, XCollector
 from osint.collectors.base import Collector
+from osint.collectors.sherlock import SherlockCollector
 from osint.context import InvestigationContext
 from osint.correlator import Correlator
 from osint.executor import Executor
@@ -27,7 +28,10 @@ class OSINTEngine:
     """A lawful-public-source engine that can be used with no LLM or Agent."""
 
     def __init__(self, collectors: Mapping[str, Collector] | None = None, storage: InvestigationStorage | None = None) -> None:
-        supplied = collectors or {item.spec.name: item for item in (UsernameCollector(), GitHubCollector(), WebCollector(), DomainCollector(), EmailCollector(), XCollector())}
+        supplied = collectors or {item.spec.name: item for item in (
+            UsernameCollector(), GitHubCollector(), WebCollector(), DomainCollector(),
+            EmailCollector(), PhoneCollector(), XCollector(), SherlockCollector(),
+        )}
         self.collectors = dict(supplied); self.storage = storage or InvestigationStorage()
         self.planner = Planner({name: collector.spec for name, collector in self.collectors.items()})
 
@@ -46,7 +50,12 @@ class OSINTEngine:
             await self._apply_image(context, image_entity, image)
         executor, scheduler = Executor(), Scheduler(context.limits.max_parallel_tasks)
         names = self.planner.initial_collectors(inferred, depth)
+        if target_type == "username" and "sherlock" in self.collectors:
+            names.append("sherlock")
         outcomes = await scheduler.run([lambda name=name: self.collectors[name].collect(context, root.id) for name in names])
+        if inferred is EntityType.PHONE and not any(outcome.success for outcome in outcomes):
+            errors = [error for outcome in outcomes for error in outcome.errors] or ["Справочник телефонов недоступен."]
+            return {"success": False, "target_type": inferred.value, "target": target, "error": errors[0], "errors": errors}
         new_ids: list[str] = []
         for outcome in outcomes: new_ids.extend(executor.apply(context, outcome))
         # Deep investigations may enrich only one level of public social links.

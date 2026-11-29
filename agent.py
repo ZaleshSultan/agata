@@ -26,7 +26,7 @@ from action_router import (
     route_web_intent,
 )
 from llm import LocalLLM, OllamaUnavailableError, ToolCallParseError
-from memory import MemoryManager
+from memory.providers import build_memory_provider
 from prompts import build_agent_system_prompt, build_web_system_prompt
 from tools import get_tool_schemas, execute_tool, requires_confirmation
 
@@ -84,7 +84,7 @@ class Agent:
 
     def __init__(self) -> None:
         self._llm: LocalLLM | None = None
-        self.memory = MemoryManager()
+        self.memory = build_memory_provider()
         # Короткая история диалога: только чистые пары user/assistant,
         # БЕЗ внутренних tool_calls шагов — они нужны только внутри
         # одного agent loop, не в долгой истории.
@@ -258,13 +258,9 @@ class Agent:
             )
 
         search_context = json.dumps(results, ensure_ascii=False)
-        web_system_prompt = build_web_system_prompt(
-            search_context,
-            memory_context.get("relevant_memories", ""),
-            memory_context.get("current_datetime", ""),
-        )
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": web_system_prompt},
+            {"role": "system", "content": build_web_system_prompt()},
+            {"role": "user", "content": json.dumps({"web_search_results": results, **memory_context}, ensure_ascii=False)},
             {"role": "user", "content": user_text},
         ]
         logger.info("WEB synthesis context: results=%d chars=%d", len(results), len(search_context))
@@ -398,14 +394,10 @@ class Agent:
         use_thinking = self._decide_thinking(user_text)
 
         working_mem = memory_context["working_memory"]
-        system_content = build_agent_system_prompt(
-            working_mem,
-            memory_context["relevant_memories"],
-            memory_context["current_datetime"],
-        )
-
-        # ── Собираем messages: system + история диалога + текущая реплика ──
-        messages: list[dict[str, Any]] = [{"role": "system", "content": system_content}]
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": build_agent_system_prompt()},
+            {"role": "user", "content": json.dumps(memory_context, ensure_ascii=False)},
+        ]
         messages.extend(self.history)  # прошлые чистые пары user/assistant
         messages.append({"role": "user", "content": user_text})
         logger.info(
@@ -466,7 +458,10 @@ class Agent:
             tool_started_at = perf_counter()
             tool_result = execute_tool(tool_name, tool_args)
             tool_elapsed += perf_counter() - tool_started_at
-            logger.info("Результат %s: %s", tool_name, tool_result[:200])
+            if tool_name == "get_study_coach":
+                logger.info("Результат %s получен; учебные данные не записываются в лог", tool_name)
+            else:
+                logger.info("Результат %s: %s", tool_name, tool_result[:200])
 
             failure = self._execution_failure(tool_name, tool_result)
             if failure:

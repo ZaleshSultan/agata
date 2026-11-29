@@ -8,15 +8,14 @@ SQLite-таблица diary(id, text, embedding BLOB, created_at, tags, consolid
 Побочные эффекты: чтение/запись SQLite-базы data/agata.db.
 """
 
-import json
 import logging
 import sqlite3
-from datetime import datetime, timedelta, timezone
-from typing import Optional
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 
 import config
+from memory.repository import MemoryRepository
 
 logger = logging.getLogger(__name__)
 
@@ -96,36 +95,26 @@ def search(query_embedding: list[float], top_k: int = 5) -> list[dict]:
     Returns:
         Список dict с ключами: id, text, created_at, tags, similarity.
     """
-    conn = _get_connection()
-    try:
-        rows = conn.execute(
-            "SELECT id, text, embedding, created_at, tags FROM diary"
-        ).fetchall()
-    finally:
-        conn.close()
-
-    if not rows:
+    if top_k <= 0:
         return []
-
-    query_vec = np.array(query_embedding, dtype=np.float32)
-    results: list[tuple[float, dict]] = []
-
-    for row_id, text, emb_blob, created_at, tags in rows:
-        if emb_blob is None:
-            continue
-        entry_vec = _deserialize_embedding(emb_blob)
-        sim = _cosine_similarity(query_vec, entry_vec)
-        results.append((sim, {
-            "id": row_id,
-            "text": text,
-            "created_at": created_at,
-            "tags": tags,
-            "similarity": round(sim, 4),
-        }))
-
-    # Сортировка по убыванию схожести
-    results.sort(key=lambda x: x[0], reverse=True)
-    return [item for _, item in results[:top_k]]
+    repo = MemoryRepository(config.DB_PATH)
+    query = np.asarray(query_embedding, dtype=np.float32)
+    results = []
+    for item in repo.vector_candidates(
+        query, min(256, max(48, top_k * 6)), legacy_only=True
+    ):
+        score = _cosine_similarity(query, np.asarray(item.embedding, dtype=np.float32))
+        if score >= config.MEMORY_MIN_COSINE:
+            results.append(
+                {
+                    "id": -item.id,
+                    "text": item.content,
+                    "created_at": item.created_at,
+                    "tags": item.metadata.get("tags", ""),
+                    "similarity": round(score, 4),
+                }
+            )
+    return sorted(results, key=lambda item: item["similarity"], reverse=True)[:top_k]
 
 
 def all_entries_since(days: int = 7) -> list[dict]:
@@ -138,13 +127,13 @@ def all_entries_since(days: int = 7) -> list[dict]:
     Returns:
         Список dict с ключами: id, text, embedding, created_at, tags.
     """
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    cutoff = (datetime.now(UTC) - timedelta(days=days)).isoformat()
     conn = _get_connection()
     try:
         rows = conn.execute(
             """SELECT id, text, embedding, created_at, tags
                FROM diary
-               WHERE consolidated = 0 AND created_at >= ?
+               WHERE consolidated = 0 AND julianday(created_at) >= julianday(?)
                ORDER BY created_at""",
             (cutoff,),
         ).fetchall()

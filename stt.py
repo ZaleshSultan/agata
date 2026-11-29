@@ -15,6 +15,7 @@ import tempfile
 import time
 import wave
 from collections import deque
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -284,11 +285,6 @@ def record_and_transcribe() -> str:
         # Нормализация: raw STT → canonical text
         # ─────────────────────────────────────────────
         normalized = normalize_stt(raw_text)
-        if normalized != raw_text:
-            logger.info("STT raw: '%s'", raw_text)
-            logger.info("STT normalized: '%s'", normalized)
-        else:
-            logger.info("STT: '%s'", raw_text)
         return normalized
 
     except Exception as exc:
@@ -310,77 +306,15 @@ def record_and_transcribe() -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 
 
-def transcribe_file(path: str) -> str:
-    """
-    Распознать речь из аудиофайла с проверкой метрик качества Whisper.
-    """
-    model = _get_model()
+def transcribe_file(path: str, language: str | None = None) -> str:
+    """Recognize a file in its original language using the shared quality filter."""
+    from file_stt import transcribe_speech
 
-    segments_gen, info = model.transcribe(
-        path,
-        language="ru",
-        beam_size=5,
-        temperature=0.0,
-        initial_prompt=(
-            "Агата, открой хром, закрой хром, открой ютуб, "
-            "напомни мне, сколько времени, посчитай."
-        ),
-        vad_filter=True,
-        vad_parameters={
-            "min_silence_duration_ms": 500,
-            "speech_pad_ms": 200,
-        },
-        condition_on_previous_text=False,
-        no_speech_threshold=0.6,
-        compression_ratio_threshold=2.4,
-        log_prob_threshold=-1.0,
-    )
+    return transcribe_speech(_get_model(), path, language)["text"]
 
-    segment_list = list(segments_gen)
-    if not segment_list:
-        logger.info("[STT] rejected: empty_whisper")
-        return ""
 
-    text_parts = [s.text.strip() for s in segment_list if s.text.strip()]
-    raw_text = " ".join(text_parts).strip()
+@contextmanager
+def interrupt_decoder():
+    from voice_interrupt import decode_command
 
-    if not raw_text:
-        logger.info("[STT] rejected: empty_text")
-        return ""
-
-    avg_no_speech = sum(s.no_speech_prob for s in segment_list) / len(segment_list)
-    avg_logprob = sum(s.avg_logprob for s in segment_list) / len(segment_list)
-    max_compression = max(s.compression_ratio for s in segment_list)
-
-    logger.info(
-        "[STT] whisper=\"%s\" no_speech_prob=%.2f avg_logprob=%.2f compression_ratio=%.2f",
-        raw_text,
-        avg_no_speech,
-        avg_logprob,
-        max_compression,
-    )
-
-    if avg_no_speech > config.WHISPER_MAX_NO_SPEECH_PROB:
-        logger.info("[STT] rejected: high_no_speech_prob (%.2f > %.2f)", avg_no_speech, config.WHISPER_MAX_NO_SPEECH_PROB)
-        return ""
-
-    if avg_logprob < config.WHISPER_MIN_AVG_LOGPROB:
-        logger.info("[STT] rejected: low_avg_logprob (%.2f < %.2f)", avg_logprob, config.WHISPER_MIN_AVG_LOGPROB)
-        return ""
-
-    if max_compression > 2.4 or max_compression < 0.5:
-        logger.info("[STT] rejected: abnormal_compression_ratio (%.2f)", max_compression)
-        return ""
-
-    hallucination_blacklist = (
-        "субтитры", "продолжение следует", "редактор субтитров",
-        "спасибо за просмотр", "благодарим за просмотр", "подписывайтесь",
-        "переводчик", "академия", "создатель субтитров", "работа над видео",
-    )
-    raw_text_lower = raw_text.lower()
-    if any(phrase in raw_text_lower for phrase in hallucination_blacklist):
-        logger.info("[STT] rejected: hallucination_blacklist ('%s')", raw_text)
-        return ""
-
-    logger.info("[STT] accepted: '%s'", raw_text)
-    return raw_text
+    yield lambda samples: decode_command(_get_model(), samples)

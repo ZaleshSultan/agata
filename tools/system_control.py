@@ -77,15 +77,44 @@ def _resolve_allowed_app(app_name: str) -> list[str] | None:
     return None
 
 
+def open_catalog_app(app_name: str) -> str:
+    """Launch one fixed catalog entry in the Windows user's session."""
+    if os.name != "nt" or app_name not in ALLOWED_APPS:
+        return _tool_result(False)
+    command = _resolve_allowed_app(app_name)
+    if command is None:
+        return _tool_result(False)
+    path = Path(command[0])
+    if not path.is_absolute():
+        system_apps = {"explorer": ("explorer.exe",), "notepad": ("System32", "notepad.exe")}
+        if app_name not in system_apps or not os.environ.get("SystemRoot"):
+            return _tool_result(False)
+        path = Path(os.environ["SystemRoot"]).joinpath(*system_apps[app_name])
+    if not path.is_absolute() or not path.is_file():
+        return _tool_result(False)
+    try:
+        subprocess.Popen([str(path), *command[1:]], shell=False)
+    except OSError:
+        return _tool_result(False)
+    return _tool_result(True, application=app_name)
+
+
 def open_browser(url: str) -> str:
     """
-    Открывает URL в браузере по умолчанию.
+    Открывает сайт в настроенном браузере Агаты или в системном браузере.
     url: полный адрес, например https://youtube.com
     """
     if not url.startswith(("http://", "https://")):
         url = "https://" + url
     logger.info("[TOOL] open_browser('%s')", url)
     try:
+        from browser.adblock import extension_path
+
+        if extension_path() and config.BROWSER_ENABLED and not config.BROWSER_HEADLESS:
+            from browser.manager import get_browser_manager, run_browser_coro
+
+            run_browser_coro(get_browser_manager().open_owner_page(url))
+            return _tool_result(True, url=url)
         opened = webbrowser.open(url)
         if not opened:
             logger.info("[TOOL] failed: Browser failed to open URL")
@@ -257,7 +286,17 @@ def control_media(action: str) -> str:
     except Exception as exc:
         logger.debug("[MEDIA] browser session dispatch exception: %s", exc)
 
-    # 2. Fallback to Windows virtual media keys
+    if os.name == "nt":
+        import asyncio
+        from telegram_agata.desktop_player import native_transport
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            native = asyncio.run(native_transport(action))
+            if native is not None:
+                return json.dumps(native, ensure_ascii=False)
+
+    # Fallback for a player that does not publish a Windows media session.
     logger.info("[MEDIA] action=%s media_backend=windows_fallback", action)
     key = _MEDIA_VIRTUAL_KEYS.get(action)
     if key is None:
@@ -267,6 +306,23 @@ def control_media(action: str) -> str:
     try:
         import ctypes
 
+        if action in {"pause", "resume", "play"}:
+            from ctypes import wintypes
+
+            # Windows has distinct PLAY and PAUSE commands. A toggle can start a paused player.
+            user32 = ctypes.WinDLL("user32", use_last_error=True)
+            user32.GetForegroundWindow.restype = wintypes.HWND
+            hwnd = user32.GetForegroundWindow()
+            if not hwnd:
+                return _tool_result(False, action=action)
+            send = user32.SendMessageTimeoutW
+            send.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+                             wintypes.UINT, wintypes.UINT, ctypes.POINTER(ctypes.c_size_t)]
+            send.restype = wintypes.LPARAM
+            handled = ctypes.c_size_t()
+            command = 47 if action == "pause" else 46
+            delivered = send(hwnd, 0x0319, hwnd, command << 16, 2, 1500, ctypes.byref(handled))
+            return _tool_result(bool(delivered and handled.value), action=action, backend="windows_appcommand")
         ctypes.windll.user32.keybd_event(key, 0, 0, 0)
         ctypes.windll.user32.keybd_event(key, 0, 0x0002, 0)
         return _tool_result(True, action=action, backend="windows_fallback")

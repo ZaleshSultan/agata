@@ -72,7 +72,10 @@ class MemoryIntegrationTests(unittest.TestCase):
         agent = Agent(); agent.memory = self.memory; llm = FakeLLM(); agent._llm = llm
         agent.run("Что я хочу сделать с Агатой?")
         system_prompt = llm.calls[0][0]["content"]
-        self.assertIn("автономным персональным AI-ассистентом", system_prompt)
+        self.assertNotIn("автономным персональным AI-ассистентом", system_prompt)
+        memory_data = llm.calls[0][1]
+        self.assertEqual(memory_data["role"], "user")
+        self.assertIn("автономным персональным AI-ассистентом", memory_data["content"])
 
     def test_memory_survives_manager_restart(self):
         saved = self.memory.remember("Пользователь предпочитает минималистичный streetwear.", MemoryType.PREFERENCE, .8, .95)

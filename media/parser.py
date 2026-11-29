@@ -117,6 +117,14 @@ def parse_content_query(text: str) -> ParsedContentQuery:
     """
     clean = _CONTENT_PREFIXES.sub("", text.strip()).strip().rstrip(".,!?:;\"'")
     c_type = detect_content_type(clean)
+    credited = re.fullmatch(r"(.+?)\s+[—–-]\s+(.+)", clean)
+    if credited:
+        artist, title = (word.strip() for word in credited.groups())
+        if re.fullmatch(r"[А-Яа-яЁё-]+[ую]", artist):
+            artist = _normalize_russian_noun(artist)
+        if c_type == "general":
+            c_type = "music"
+        return ParsedContentQuery(text, title, artist, c_type, f"{artist} {title}")
 
     # 1. Quoted patterns: "title" "artist"
     quoted_match = re.findall(r'["\']([^"\']+)["\']', clean)

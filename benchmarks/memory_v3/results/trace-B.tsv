@@ -1,0 +1,493 @@
+surface	case	kind	lang	gold	got	latency_ms	context_chars
+provider	1	query	ru	d01	d01,d03,d02,d14	14.547	216
+provider	2	paraphrase	ru	d01	d01	15.179	64
+provider	3	query	ru	d02	d02,d03,d10,d01,d14	15.102	276
+provider	4	paraphrase	ru	d02	d01,d13	15.009	116
+provider	5	query	ru	d03	d03,d02,d01,d14	13.58	216
+provider	6	paraphrase	ru	d03	d01	14.454	64
+provider	7	query	ru	d04	d04,d14,d06,d05	16.705	209
+provider	8	paraphrase	ru	d04	d04	11.151	44
+provider	9	query	ru	d05	d05,d04,d06	12.81	157
+provider	10	paraphrase	ru	d05		6.285	0
+provider	11	query	ru	d06	d06,d04,d05	13.994	157
+provider	12	paraphrase	ru	d06		6.035	0
+provider	13	query	ru	d07	d07,d08,d09	13.6	158
+provider	14	paraphrase	ru	d07	d07	13.075	66
+provider	15	query	ru	d08	d08,d09,d07	12.506	158
+provider	16	paraphrase	ru	d08	d08	12.864	42
+provider	17	query	ru	d09	d09,d08,d11,d07	11.653	213
+provider	18	paraphrase	ru	d09	d13	12.944	51
+provider	19	query	ru	d10	d10,d12,d11	12.951	161
+provider	20	paraphrase	ru	d10	d10	15.276	59
+provider	21	query	ru	d11	d11,d09,d12,d10	12.955	210
+provider	22	paraphrase	ru	d11	d06	12.268	51
+provider	23	query	ru	d12	d12,d04,d11,d10	12.687	206
+provider	24	paraphrase	ru	d12		5.169	0
+provider	25	query	ru	d13	d13,d12,d04,d15,d14	13.353	241
+provider	26	paraphrase	ru	d13	d13	12.147	51
+provider	27	query	ru	d14	d14,d15,d03,d13,d02	14.587	249
+provider	28	paraphrase	ru	d14	d13	11.831	51
+provider	29	query	ru	d15	d15,d13,d14	11.998	149
+provider	30	paraphrase	ru	d15	d14	12.726	51
+provider	31	query	kk	d16	d16,d17,d18	14.589	153
+provider	32	paraphrase	kk	d16	d16	11.53	54
+provider	33	query	kk	d17	d17,d16,d18	12.5	153
+provider	34	paraphrase	kk	d17		5.963	0
+provider	35	query	kk	d18	d18,d16,d17	13.087	153
+provider	36	paraphrase	kk	d18		6.394	0
+provider	37	query	kk	d19	d19,d20,d21	14.023	163
+provider	38	paraphrase	kk	d19	d19,d16	11.862	104
+provider	39	query	kk	d20	d20,d21,d19	11.942	163
+provider	40	paraphrase	kk	d20		5.735	0
+provider	41	query	kk	d21	d21,d19,d20	14.096	163
+provider	42	paraphrase	kk	d21		5.602	0
+provider	43	query	kk	d22	d22,d24,d23	14.502	139
+provider	44	paraphrase	kk	d22	d22	12.068	47
+provider	45	query	kk	d23	d23,d24,d22	12.953	139
+provider	46	paraphrase	kk	d23	d30	15.38	47
+provider	47	query	kk	d24	d24,d23,d22	13.481	139
+provider	48	paraphrase	kk	d24	d24	13.246	47
+provider	49	query	kk	d25	d25,d27,d26	15.596	152
+provider	50	paraphrase	kk	d25		7.308	0
+provider	51	query	kk	d26	d26,d25,d27	15.627	152
+provider	52	paraphrase	kk	d26	d22,d26	14.722	105
+provider	53	query	kk	d27	d27,d21,d25,d26	15.73	207
+provider	54	paraphrase	kk	d27	d27	16.749	48
+provider	55	query	kk	d28	d28,d29,d30	15.829	138
+provider	56	paraphrase	kk	d28		7.628	0
+provider	57	query	kk	d29	d29,d28,d30	18.295	138
+provider	58	paraphrase	kk	d29	d30	15.457	47
+provider	59	query	kk	d30	d30,d29,d28	17.067	138
+provider	60	paraphrase	kk	d30	d30,d19	14.321	97
+provider	61	query	en	d31	d31,d40,d33,d32	16.921	245
+provider	62	paraphrase	en	d31	d31	15.907	62
+provider	63	query	en	d32	d32,d33,d31	16.695	189
+provider	64	paraphrase	en	d32	d32	19.031	65
+provider	65	query	en	d33	d33,d32,d31	13.666	189
+provider	66	paraphrase	en	d33	d33	12.74	60
+provider	67	query	en	d34	d34,d36,d39,d35	16.406	193
+provider	68	paraphrase	en	d34	d36,d34	14.38	95
+provider	69	query	en	d35	d35,d36,d34	17.628	143
+provider	70	paraphrase	en	d35		6.595	0
+provider	71	query	en	d36	d36,d34,d35	13.123	143
+provider	72	paraphrase	en	d36	d34	13.403	46
+provider	73	query	en	d37	d37,d38,d39	11.833	141
+provider	74	paraphrase	en	d37		5.906	0
+provider	75	query	en	d38	d38,d37,d39	12.838	141
+provider	76	paraphrase	en	d38		6.4	0
+provider	77	query	en	d39	d39,d34,d37,d38	13.834	188
+provider	78	paraphrase	en	d39		6.02	0
+provider	79	query	en	d40	d40,d41,d42	14.724	159
+provider	80	paraphrase	en	d40	d36	14.044	48
+provider	81	query	en	d41	d41,d40,d42	12.613	159
+provider	82	paraphrase	en	d41	d41	12.346	46
+provider	83	query	en	d42	d42,d40,d41	12.451	159
+provider	84	paraphrase	en	d42		6.341	0
+provider	85	query	en	d43	d43,d44,d45,d32	13.421	227
+provider	86	paraphrase	en	d43	d32	11.526	65
+provider	87	query	en	d44	d44,d43,d45	12.231	161
+provider	88	paraphrase	en	d44	d45	12.377	47
+provider	89	query	en	d45	d45,d44,d43	12.983	161
+provider	90	paraphrase	en	d45	d45	13.294	47
+provider	91	topic	ru	d01,d02,d03	d03,d02,d01,d14	13.022	216
+provider	92	topic	ru	d04,d05,d06	d04,d06,d05	14.606	157
+provider	93	topic	ru	d07,d08,d09	d08,d09,d07	12.687	158
+provider	94	topic	ru	d10,d11,d12	d12,d11,d10	12.222	161
+provider	95	topic	ru	d13,d14,d15	d15,d13,d14	12.09	149
+provider	96	topic	kk	d16,d17,d18	d16,d17,d18	12.54	153
+provider	97	topic	kk	d19,d20,d21	d21,d19,d20	11.114	163
+provider	98	topic	kk	d22,d23,d24	d24,d23,d22	12.314	139
+provider	99	topic	kk	d25,d26,d27	d25,d27,d26	11.997	152
+provider	100	topic	kk	d28,d29,d30	d29,d28,d30	12.164	138
+provider	101	topic	en	d31,d32,d33	d33,d32,d31	11.959	189
+provider	102	topic	en	d34,d35,d36	d36,d34,d35	11.691	143
+provider	103	topic	en	d37,d38,d39	d37,d38,d39	11.785	141
+provider	104	topic	en	d40,d41,d42	d40,d41,d42	14.111	159
+provider	105	topic	en	d43,d44,d45	d44,d45,d43	11.404	161
+provider	106	empty	ru			6.284	0
+provider	107	empty	ru			5.775	0
+provider	108	empty	ru			5.012	0
+provider	109	empty	kk			5.851	0
+provider	110	empty	kk		d19	11.858	49
+provider	111	empty	kk			6.351	0
+provider	112	empty	en			5.501	0
+provider	113	empty	en			5.954	0
+provider	114	empty	en			5.655	0
+provider	115	cross_language	en	d02	d40,d41,d03,d02,d01	14.235	267
+provider	116	cross_language	kk	d08	d08,d09,d07	16.44	158
+provider	117	cross_language	en	d15	d15,d42,d13,d14	16.192	206
+provider	118	cross_language	ru	d18	d16,d17,d18	12.391	153
+provider	119	cross_language	en	d19	d45,d21,d32,d19,d20	14.975	277
+provider	120	cross_language	ru	d27	d25,d27,d26	15.548	152
+provider	121	cross_language	ru	d32	d33,d32,d31	13.656	189
+provider	122	cross_language	kk	d42	d16,d01,d40,d41,d42	17.251	279
+provider	123	cross_language	kk	d45	d16,d44,d45,d43	15.472	216
+telegram	1	query	ru	d01	d01,d03,d02,d14	3.387	216
+telegram	2	paraphrase	ru	d01	d01	2.998	64
+telegram	3	query	ru	d02	d02,d03,d10,d01,d14	2.826	276
+telegram	4	paraphrase	ru	d02	d01,d13	2.686	116
+telegram	5	query	ru	d03	d03,d02,d01,d14	2.749	216
+telegram	6	paraphrase	ru	d03	d01	4.212	64
+telegram	7	query	ru	d04	d04,d14,d06,d05	3.003	209
+telegram	8	paraphrase	ru	d04	d04	2.691	44
+telegram	9	query	ru	d05	d05,d04,d06	3.153	157
+telegram	10	paraphrase	ru	d05		1.616	0
+telegram	11	query	ru	d06	d06,d04,d05	2.891	157
+telegram	12	paraphrase	ru	d06		1.486	0
+telegram	13	query	ru	d07	d07,d08,d09	2.703	158
+telegram	14	paraphrase	ru	d07	d07	2.799	66
+telegram	15	query	ru	d08	d08,d09,d07	3.475	158
+telegram	16	paraphrase	ru	d08	d08	2.974	42
+telegram	17	query	ru	d09	d09,d08,d11,d07	2.764	213
+telegram	18	paraphrase	ru	d09	d13	2.825	51
+telegram	19	query	ru	d10	d10,d12,d11	3.061	161
+telegram	20	paraphrase	ru	d10	d10	3.438	59
+telegram	21	query	ru	d11	d11,d09,d12,d10	3.283	210
+telegram	22	paraphrase	ru	d11	d06	2.865	51
+telegram	23	query	ru	d12	d12,d04,d11,d10	2.734	206
+telegram	24	paraphrase	ru	d12		3.259	0
+telegram	25	query	ru	d13	d13,d12,d04,d15,d14	3.839	241
+telegram	26	paraphrase	ru	d13	d13	3.68	51
+telegram	27	query	ru	d14	d14,d15,d03,d13,d02	3.544	249
+telegram	28	paraphrase	ru	d14	d13	3.407	51
+telegram	29	query	ru	d15	d15,d13,d14	3.243	149
+telegram	30	paraphrase	ru	d15	d14	2.93	51
+telegram	31	query	kk	d16	d16,d17,d18	3.147	153
+telegram	32	paraphrase	kk	d16	d16	2.964	54
+telegram	33	query	kk	d17	d17,d16,d18	3.062	153
+telegram	34	paraphrase	kk	d17		1.815	0
+telegram	35	query	kk	d18	d18,d16,d17	3.102	153
+telegram	36	paraphrase	kk	d18		1.748	0
+telegram	37	query	kk	d19	d19,d20,d21	3.05	163
+telegram	38	paraphrase	kk	d19	d19,d16	3.103	104
+telegram	39	query	kk	d20	d20,d21,d19	2.876	163
+telegram	40	paraphrase	kk	d20		1.719	0
+telegram	41	query	kk	d21	d21,d19,d20	3.446	163
+telegram	42	paraphrase	kk	d21		1.689	0
+telegram	43	query	kk	d22	d22,d24,d23	3.425	139
+telegram	44	paraphrase	kk	d22	d22	4.555	47
+telegram	45	query	kk	d23	d23,d24,d22	3.566	139
+telegram	46	paraphrase	kk	d23	d30	4.803	47
+telegram	47	query	kk	d24	d24,d23,d22	3.297	139
+telegram	48	paraphrase	kk	d24	d24	3.413	47
+telegram	49	query	kk	d25	d25,d27,d26	3.145	152
+telegram	50	paraphrase	kk	d25		1.808	0
+telegram	51	query	kk	d26	d26,d25,d27	3.05	152
+telegram	52	paraphrase	kk	d26	d22,d26	3.29	105
+telegram	53	query	kk	d27	d27,d21,d25,d26	3.026	207
+telegram	54	paraphrase	kk	d27	d27	3.726	48
+telegram	55	query	kk	d28	d28,d29,d30	3.113	138
+telegram	56	paraphrase	kk	d28		1.648	0
+telegram	57	query	kk	d29	d29,d28,d30	2.954	138
+telegram	58	paraphrase	kk	d29	d30	3.345	47
+telegram	59	query	kk	d30	d30,d29,d28	3.07	138
+telegram	60	paraphrase	kk	d30	d30,d19	3.931	97
+telegram	61	query	en	d31	d31,d40,d33,d32	3.002	245
+telegram	62	paraphrase	en	d31	d31	3.151	62
+telegram	63	query	en	d32	d32,d33,d31	3.078	189
+telegram	64	paraphrase	en	d32	d32	3.203	65
+telegram	65	query	en	d33	d33,d32,d31	2.841	189
+telegram	66	paraphrase	en	d33	d33	2.868	60
+telegram	67	query	en	d34	d34,d36,d39,d35	3.352	193
+telegram	68	paraphrase	en	d34	d36,d34	3.333	95
+telegram	69	query	en	d35	d35,d36,d34	3.311	143
+telegram	70	paraphrase	en	d35		2.088	0
+telegram	71	query	en	d36	d36,d34,d35	4.416	143
+telegram	72	paraphrase	en	d36	d34	2.991	46
+telegram	73	query	en	d37	d37,d38,d39	3.079	141
+telegram	74	paraphrase	en	d37		1.656	0
+telegram	75	query	en	d38	d38,d37,d39	3.851	141
+telegram	76	paraphrase	en	d38		2.004	0
+telegram	77	query	en	d39	d39,d34,d37,d38	4.327	188
+telegram	78	paraphrase	en	d39		1.822	0
+telegram	79	query	en	d40	d40,d41,d42	3.717	159
+telegram	80	paraphrase	en	d40	d36	3.072	48
+telegram	81	query	en	d41	d41,d40,d42	4.558	159
+telegram	82	paraphrase	en	d41	d41	2.82	46
+telegram	83	query	en	d42	d42,d40,d41	3.106	159
+telegram	84	paraphrase	en	d42		1.79	0
+telegram	85	query	en	d43	d43,d44,d45,d32	3.33	227
+telegram	86	paraphrase	en	d43	d32	3.032	65
+telegram	87	query	en	d44	d44,d43,d45	3.06	161
+telegram	88	paraphrase	en	d44	d45	3.008	47
+telegram	89	query	en	d45	d45,d44,d43	3.173	161
+telegram	90	paraphrase	en	d45	d45	3.347	47
+telegram	91	topic	ru	d01,d02,d03	d03,d02,d01,d14	3.307	216
+telegram	92	topic	ru	d04,d05,d06	d04,d06,d05	2.75	157
+telegram	93	topic	ru	d07,d08,d09	d08,d09,d07	3.152	158
+telegram	94	topic	ru	d10,d11,d12	d12,d11,d10	2.893	161
+telegram	95	topic	ru	d13,d14,d15	d15,d13,d14	2.799	149
+telegram	96	topic	kk	d16,d17,d18	d16,d17,d18	2.912	153
+telegram	97	topic	kk	d19,d20,d21	d21,d19,d20	3.033	163
+telegram	98	topic	kk	d22,d23,d24	d24,d23,d22	2.814	139
+telegram	99	topic	kk	d25,d26,d27	d25,d27,d26	3.005	152
+telegram	100	topic	kk	d28,d29,d30	d29,d28,d30	3.072	138
+telegram	101	topic	en	d31,d32,d33	d33,d32,d31	2.76	189
+telegram	102	topic	en	d34,d35,d36	d36,d34,d35	2.992	143
+telegram	103	topic	en	d37,d38,d39	d37,d38,d39	2.856	141
+telegram	104	topic	en	d40,d41,d42	d40,d41,d42	2.635	159
+telegram	105	topic	en	d43,d44,d45	d44,d45,d43	3.379	161
+telegram	106	empty	ru			3.027	0
+telegram	107	empty	ru			1.742	0
+telegram	108	empty	ru			1.562	0
+telegram	109	empty	kk			1.646	0
+telegram	110	empty	kk		d19	4.494	49
+telegram	111	empty	kk			1.715	0
+telegram	112	empty	en			1.682	0
+telegram	113	empty	en			1.58	0
+telegram	114	empty	en			1.722	0
+telegram	115	cross_language	en	d02	d40,d41,d03,d02,d01	3.11	267
+telegram	116	cross_language	kk	d08	d08,d09,d07	3.309	158
+telegram	117	cross_language	en	d15	d15,d42,d13,d14	2.991	206
+telegram	118	cross_language	ru	d18	d16,d17,d18	3.061	153
+telegram	119	cross_language	en	d19	d45,d21,d32,d19,d20	2.92	277
+telegram	120	cross_language	ru	d27	d25,d27,d26	3.085	152
+telegram	121	cross_language	ru	d32	d33,d32,d31	3.289	189
+telegram	122	cross_language	kk	d42	d16,d01,d40,d41,d42	3.032	279
+telegram	123	cross_language	kk	d45	d16,d44,d45,d43	3.547	216
+telegram_vector	1	query	ru	d01	d01,d03,d02,d14	21.355	216
+telegram_vector	2	paraphrase	ru	d01	d01	20.656	64
+telegram_vector	3	query	ru	d02	d02,d03,d10,d01,d14	22.351	276
+telegram_vector	4	paraphrase	ru	d02	d01,d13	24.755	116
+telegram_vector	5	query	ru	d03	d03,d02,d01,d14	21.922	216
+telegram_vector	6	paraphrase	ru	d03	d01	22.939	64
+telegram_vector	7	query	ru	d04	d04,d14,d06,d05	13.771	209
+telegram_vector	8	paraphrase	ru	d04	d04	11.073	44
+telegram_vector	9	query	ru	d05	d05,d04,d06	21.827	157
+telegram_vector	10	paraphrase	ru	d05		16.143	0
+telegram_vector	11	query	ru	d06	d06,d04,d05	18.276	157
+telegram_vector	12	paraphrase	ru	d06		13.376	0
+telegram_vector	13	query	ru	d07	d07,d08,d09	12.887	158
+telegram_vector	14	paraphrase	ru	d07	d07	9.86	66
+telegram_vector	15	query	ru	d08	d08,d09,d07	16.468	158
+telegram_vector	16	paraphrase	ru	d08	d08	11.383	42
+telegram_vector	17	query	ru	d09	d09,d08,d11,d07	16.722	213
+telegram_vector	18	paraphrase	ru	d09	d13	15.342	51
+telegram_vector	19	query	ru	d10	d10,d12,d11	24.1	161
+telegram_vector	20	paraphrase	ru	d10	d10	13.288	59
+telegram_vector	21	query	ru	d11	d11,d09,d12,d10	13.131	210
+telegram_vector	22	paraphrase	ru	d11	d06	11.472	51
+telegram_vector	23	query	ru	d12	d12,d04,d11,d10	20.23	206
+telegram_vector	24	paraphrase	ru	d12		12.259	0
+telegram_vector	25	query	ru	d13	d13,d12,d04,d15,d14	10.711	241
+telegram_vector	26	paraphrase	ru	d13	d13	16.367	51
+telegram_vector	27	query	ru	d14	d14,d15,d03,d13,d02	22.667	249
+telegram_vector	28	paraphrase	ru	d14	d13	14.932	51
+telegram_vector	29	query	ru	d15	d15,d13,d14	14.23	149
+telegram_vector	30	paraphrase	ru	d15	d14	20.13	51
+telegram_vector	31	query	kk	d16	d16,d17,d18	21.542	153
+telegram_vector	32	paraphrase	kk	d16	d16	13.244	54
+telegram_vector	33	query	kk	d17	d17,d16,d18	11.925	153
+telegram_vector	34	paraphrase	kk	d17		16.636	0
+telegram_vector	35	query	kk	d18	d18,d16,d17	18.336	153
+telegram_vector	36	paraphrase	kk	d18		18.717	0
+telegram_vector	37	query	kk	d19	d19,d20,d21	14.036	163
+telegram_vector	38	paraphrase	kk	d19	d19,d16	14.31	104
+telegram_vector	39	query	kk	d20	d20,d21,d19	11.843	163
+telegram_vector	40	paraphrase	kk	d20		10.559	0
+telegram_vector	41	query	kk	d21	d21,d19,d20	18.263	163
+telegram_vector	42	paraphrase	kk	d21		13.807	0
+telegram_vector	43	query	kk	d22	d22,d24,d23	26.132	139
+telegram_vector	44	paraphrase	kk	d22	d22	19.252	47
+telegram_vector	45	query	kk	d23	d23,d24,d22	19.044	139
+telegram_vector	46	paraphrase	kk	d23	d30	12.829	47
+telegram_vector	47	query	kk	d24	d24,d23,d22	11.911	139
+telegram_vector	48	paraphrase	kk	d24	d24	20.501	47
+telegram_vector	49	query	kk	d25	d25,d27,d26	12.185	152
+telegram_vector	50	paraphrase	kk	d25		10.436	0
+telegram_vector	51	query	kk	d26	d26,d25,d27	15.767	152
+telegram_vector	52	paraphrase	kk	d26	d22,d26	12.31	105
+telegram_vector	53	query	kk	d27	d27,d21,d25,d26	22.432	207
+telegram_vector	54	paraphrase	kk	d27	d27	22.043	48
+telegram_vector	55	query	kk	d28	d28,d29,d30	12.301	138
+telegram_vector	56	paraphrase	kk	d28		15.276	0
+telegram_vector	57	query	kk	d29	d29,d28,d30	12.992	138
+telegram_vector	58	paraphrase	kk	d29	d30	12.907	47
+telegram_vector	59	query	kk	d30	d30,d29,d28	17.458	138
+telegram_vector	60	paraphrase	kk	d30	d30,d19	14.46	97
+telegram_vector	61	query	en	d31	d31,d40,d33,d32	13.722	245
+telegram_vector	62	paraphrase	en	d31	d31	13.379	62
+telegram_vector	63	query	en	d32	d32,d33,d31	14.263	189
+telegram_vector	64	paraphrase	en	d32	d32	12.02	65
+telegram_vector	65	query	en	d33	d33,d32,d31	17.078	189
+telegram_vector	66	paraphrase	en	d33	d33	14.226	60
+telegram_vector	67	query	en	d34	d34,d36,d39,d35	14.523	193
+telegram_vector	68	paraphrase	en	d34	d36,d34	10.573	95
+telegram_vector	69	query	en	d35	d35,d36,d34	12.597	143
+telegram_vector	70	paraphrase	en	d35		8.459	0
+telegram_vector	71	query	en	d36	d36,d34,d35	14.025	143
+telegram_vector	72	paraphrase	en	d36	d34	23.232	46
+telegram_vector	73	query	en	d37	d37,d38,d39	13.89	141
+telegram_vector	74	paraphrase	en	d37		11.141	0
+telegram_vector	75	query	en	d38	d38,d37,d39	22.965	141
+telegram_vector	76	paraphrase	en	d38		15.118	0
+telegram_vector	77	query	en	d39	d39,d34,d37,d38	10.224	188
+telegram_vector	78	paraphrase	en	d39		14.01	0
+telegram_vector	79	query	en	d40	d40,d41,d42	24.357	159
+telegram_vector	80	paraphrase	en	d40	d36	21.368	48
+telegram_vector	81	query	en	d41	d41,d40,d42	19.321	159
+telegram_vector	82	paraphrase	en	d41	d41	9.875	46
+telegram_vector	83	query	en	d42	d42,d40,d41	10.344	159
+telegram_vector	84	paraphrase	en	d42		9.877	0
+telegram_vector	85	query	en	d43	d43,d44,d45,d32	17.885	227
+telegram_vector	86	paraphrase	en	d43	d32	14.925	65
+telegram_vector	87	query	en	d44	d44,d43,d45	11.03	161
+telegram_vector	88	paraphrase	en	d44	d45	16.825	47
+telegram_vector	89	query	en	d45	d45,d44,d43	11.105	161
+telegram_vector	90	paraphrase	en	d45	d45	10.394	47
+telegram_vector	91	topic	ru	d01,d02,d03	d03,d02,d01,d14	21.912	216
+telegram_vector	92	topic	ru	d04,d05,d06	d04,d06,d05	10.416	157
+telegram_vector	93	topic	ru	d07,d08,d09	d08,d09,d07	12.296	158
+telegram_vector	94	topic	ru	d10,d11,d12	d12,d11,d10	24.698	161
+telegram_vector	95	topic	ru	d13,d14,d15	d15,d13,d14	9.324	149
+telegram_vector	96	topic	kk	d16,d17,d18	d16,d17,d18	12.189	153
+telegram_vector	97	topic	kk	d19,d20,d21	d21,d19,d20	22.967	163
+telegram_vector	98	topic	kk	d22,d23,d24	d24,d23,d22	16.125	139
+telegram_vector	99	topic	kk	d25,d26,d27	d25,d27,d26	20.865	152
+telegram_vector	100	topic	kk	d28,d29,d30	d29,d28,d30	19.34	138
+telegram_vector	101	topic	en	d31,d32,d33	d33,d32,d31	18.263	189
+telegram_vector	102	topic	en	d34,d35,d36	d36,d34,d35	9.405	143
+telegram_vector	103	topic	en	d37,d38,d39	d37,d38,d39	18.177	141
+telegram_vector	104	topic	en	d40,d41,d42	d40,d41,d42	10.619	159
+telegram_vector	105	topic	en	d43,d44,d45	d44,d45,d43	13.539	161
+telegram_vector	106	empty	ru			14.811	0
+telegram_vector	107	empty	ru			9.768	0
+telegram_vector	108	empty	ru			9.779	0
+telegram_vector	109	empty	kk			20.035	0
+telegram_vector	110	empty	kk		d19	15.74	49
+telegram_vector	111	empty	kk			14.402	0
+telegram_vector	112	empty	en			11.383	0
+telegram_vector	113	empty	en			14.446	0
+telegram_vector	114	empty	en			10.305	0
+telegram_vector	115	cross_language	en	d02	d40,d41,d03,d02,d01	13.818	267
+telegram_vector	116	cross_language	kk	d08	d08,d09,d07	9.48	158
+telegram_vector	117	cross_language	en	d15	d15,d42,d13,d14	21.768	206
+telegram_vector	118	cross_language	ru	d18	d16,d17,d18	14.082	153
+telegram_vector	119	cross_language	en	d19	d45,d21,d32,d19,d20	21.977	277
+telegram_vector	120	cross_language	ru	d27	d25,d27,d26	16.815	152
+telegram_vector	121	cross_language	ru	d32	d33,d32,d31	19.429	189
+telegram_vector	122	cross_language	kk	d42	d16,d01,d40,d41,d42	9.826	279
+telegram_vector	123	cross_language	kk	d45	d16,d44,d45,d43	9.981	216
+scoped_project	1	query	ru	d01	d01,d03,d02,d14	2.112	216
+scoped_project	2	paraphrase	ru	d01	d01	1.99	64
+scoped_project	3	query	ru	d02	d02,d03,d10,d01,d14	1.926	276
+scoped_project	4	paraphrase	ru	d02	d01,d13	1.824	116
+scoped_project	5	query	ru	d03	d03,d02,d01,d14	1.74	216
+scoped_project	6	paraphrase	ru	d03	d01	1.753	64
+scoped_project	7	query	ru	d04	d04,d14,d06,d05	1.794	209
+scoped_project	8	paraphrase	ru	d04	d04	1.796	44
+scoped_project	9	query	ru	d05	d05,d04,d06	1.993	157
+scoped_project	10	paraphrase	ru	d05		1.606	0
+scoped_project	11	query	ru	d06	d06,d04,d05	1.845	157
+scoped_project	12	paraphrase	ru	d06		1.671	0
+scoped_project	13	query	ru	d07	d07,d08,d09	1.706	158
+scoped_project	14	paraphrase	ru	d07	d07	1.752	66
+scoped_project	15	query	ru	d08	d08,d09,d07	1.822	158
+scoped_project	16	paraphrase	ru	d08	d08	1.83	42
+scoped_project	17	query	ru	d09	d09,d08,d11,d07	1.665	213
+scoped_project	18	paraphrase	ru	d09	d13	1.758	51
+scoped_project	19	query	ru	d10	d10,d12,d11	1.741	161
+scoped_project	20	paraphrase	ru	d10	d10	1.962	59
+scoped_project	21	query	ru	d11	d11,d09,d12,d10	1.88	210
+scoped_project	22	paraphrase	ru	d11	d06	1.791	51
+scoped_project	23	query	ru	d12	d12,d04,d11,d10	1.644	206
+scoped_project	24	paraphrase	ru	d12		1.817	0
+scoped_project	25	query	ru	d13	d13,d12,d04,d15,d14	1.871	241
+scoped_project	26	paraphrase	ru	d13	d13	1.834	51
+scoped_project	27	query	ru	d14	d14,d15,d03,d13,d02	1.704	249
+scoped_project	28	paraphrase	ru	d14	d13	1.822	51
+scoped_project	29	query	ru	d15	d15,d13,d14	1.641	149
+scoped_project	30	paraphrase	ru	d15	d14	1.641	51
+scoped_project	31	query	kk	d16	d16,d17,d18	1.914	153
+scoped_project	32	paraphrase	kk	d16	d16	1.623	54
+scoped_project	33	query	kk	d17	d17,d16,d18	1.618	153
+scoped_project	34	paraphrase	kk	d17		1.576	0
+scoped_project	35	query	kk	d18	d18,d16,d17	1.755	153
+scoped_project	36	paraphrase	kk	d18		1.721	0
+scoped_project	37	query	kk	d19	d19,d20,d21	1.858	163
+scoped_project	38	paraphrase	kk	d19	d19,d16	1.665	104
+scoped_project	39	query	kk	d20	d20,d21,d19	1.725	163
+scoped_project	40	paraphrase	kk	d20		1.716	0
+scoped_project	41	query	kk	d21	d21,d19,d20	1.616	163
+scoped_project	42	paraphrase	kk	d21		1.775	0
+scoped_project	43	query	kk	d22	d22,d24,d23	1.814	139
+scoped_project	44	paraphrase	kk	d22	d22	1.992	47
+scoped_project	45	query	kk	d23	d23,d24,d22	1.872	139
+scoped_project	46	paraphrase	kk	d23	d30	1.761	47
+scoped_project	47	query	kk	d24	d24,d23,d22	1.774	139
+scoped_project	48	paraphrase	kk	d24	d24	1.683	47
+scoped_project	49	query	kk	d25	d25,d27,d26	1.842	152
+scoped_project	50	paraphrase	kk	d25		1.801	0
+scoped_project	51	query	kk	d26	d26,d25,d27	1.884	152
+scoped_project	52	paraphrase	kk	d26	d22,d26	1.684	105
+scoped_project	53	query	kk	d27	d27,d21,d25,d26	1.876	207
+scoped_project	54	paraphrase	kk	d27	d27	1.752	48
+scoped_project	55	query	kk	d28	d28,d29,d30	2.082	138
+scoped_project	56	paraphrase	kk	d28		1.648	0
+scoped_project	57	query	kk	d29	d29,d28,d30	1.618	138
+scoped_project	58	paraphrase	kk	d29	d30	1.737	47
+scoped_project	59	query	kk	d30	d30,d29,d28	1.65	138
+scoped_project	60	paraphrase	kk	d30	d30,d19	1.789	97
+scoped_project	61	query	en	d31	d31,d40,d33,d32	1.721	245
+scoped_project	62	paraphrase	en	d31	d31	1.63	62
+scoped_project	63	query	en	d32	d32,d33,d31	2.238	189
+scoped_project	64	paraphrase	en	d32	d32	1.669	65
+scoped_project	65	query	en	d33	d33,d32,d31	1.728	189
+scoped_project	66	paraphrase	en	d33	d33	1.985	60
+scoped_project	67	query	en	d34	d34,d36,d39,d35	1.827	193
+scoped_project	68	paraphrase	en	d34	d36,d34	2.067	95
+scoped_project	69	query	en	d35	d35,d36,d34	3.088	143
+scoped_project	70	paraphrase	en	d35		1.659	0
+scoped_project	71	query	en	d36	d36,d34,d35	2.042	143
+scoped_project	72	paraphrase	en	d36	d34	1.846	46
+scoped_project	73	query	en	d37	d37,d38,d39	1.724	141
+scoped_project	74	paraphrase	en	d37		3.237	0
+scoped_project	75	query	en	d38	d38,d37,d39	1.762	141
+scoped_project	76	paraphrase	en	d38		1.608	0
+scoped_project	77	query	en	d39	d39,d34,d37,d38	1.924	188
+scoped_project	78	paraphrase	en	d39		2.121	0
+scoped_project	79	query	en	d40	d40,d41,d42	2.52	159
+scoped_project	80	paraphrase	en	d40	d36	2.898	48
+scoped_project	81	query	en	d41	d41,d40,d42	1.944	159
+scoped_project	82	paraphrase	en	d41	d41	1.692	46
+scoped_project	83	query	en	d42	d42,d40,d41	2.081	159
+scoped_project	84	paraphrase	en	d42		1.891	0
+scoped_project	85	query	en	d43	d43,d44,d45,d32	1.936	227
+scoped_project	86	paraphrase	en	d43	d32	2.034	65
+scoped_project	87	query	en	d44	d44,d43,d45	1.808	161
+scoped_project	88	paraphrase	en	d44	d45	1.81	47
+scoped_project	89	query	en	d45	d45,d44,d43	1.676	161
+scoped_project	90	paraphrase	en	d45	d45	1.819	47
+scoped_project	91	topic	ru	d01,d02,d03	d03,d02,d01,d14	1.507	216
+scoped_project	92	topic	ru	d04,d05,d06	d04,d06,d05	1.492	157
+scoped_project	93	topic	ru	d07,d08,d09	d08,d09,d07	1.466	158
+scoped_project	94	topic	ru	d10,d11,d12	d12,d11,d10	1.705	161
+scoped_project	95	topic	ru	d13,d14,d15	d15,d13,d14	1.518	149
+scoped_project	96	topic	kk	d16,d17,d18	d16,d17,d18	1.552	153
+scoped_project	97	topic	kk	d19,d20,d21	d21,d19,d20	1.654	163
+scoped_project	98	topic	kk	d22,d23,d24	d24,d23,d22	1.648	139
+scoped_project	99	topic	kk	d25,d26,d27	d25,d27,d26	1.608	152
+scoped_project	100	topic	kk	d28,d29,d30	d29,d28,d30	1.872	138
+scoped_project	101	topic	en	d31,d32,d33	d33,d32,d31	1.554	189
+scoped_project	102	topic	en	d34,d35,d36	d36,d34,d35	1.534	143
+scoped_project	103	topic	en	d37,d38,d39	d37,d38,d39	1.447	141
+scoped_project	104	topic	en	d40,d41,d42	d40,d41,d42	1.522	159
+scoped_project	105	topic	en	d43,d44,d45	d44,d45,d43	1.465	161
+scoped_project	106	empty	ru			1.571	0
+scoped_project	107	empty	ru			1.519	0
+scoped_project	108	empty	ru			1.596	0
+scoped_project	109	empty	kk			1.482	0
+scoped_project	110	empty	kk		d19	1.64	49
+scoped_project	111	empty	kk			1.4	0
+scoped_project	112	empty	en			1.499	0
+scoped_project	113	empty	en			1.462	0
+scoped_project	114	empty	en			1.458	0
+scoped_project	115	cross_language	en	d02	d40,d41,d03,d02,d01	1.736	267
+scoped_project	116	cross_language	kk	d08	d08,d09,d07	2.013	158
+scoped_project	117	cross_language	en	d15	d15,d42,d13,d14	1.854	206
+scoped_project	118	cross_language	ru	d18	d16,d17,d18	1.858	153
+scoped_project	119	cross_language	en	d19	d45,d21,d32,d19,d20	1.736	277
+scoped_project	120	cross_language	ru	d27	d25,d27,d26	1.863	152
+scoped_project	121	cross_language	ru	d32	d33,d32,d31	1.596	189
+scoped_project	122	cross_language	kk	d42	d16,d01,d40,d41,d42	1.728	279
+scoped_project	123	cross_language	kk	d45	d16,d44,d45,d43	1.864	216

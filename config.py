@@ -18,7 +18,7 @@ def _env_bool(name: str, default: bool) -> bool:
 
 # ── Корневые пути ──────────────────────────────────────────────────────────
 BASE_DIR: Path = Path(__file__).resolve().parent
-DATA_DIR: Path = BASE_DIR / "data"
+DATA_DIR: Path = Path(os.getenv("AGATA_DESKTOP_DATA_DIR", str(BASE_DIR / "data")))
 
 # ── Ollama ─────────────────────────────────────────────────────────────────
 OLLAMA_URL: str = "http://localhost:11434"
@@ -73,6 +73,7 @@ USER_TIMEZONE: str = "Asia/Almaty"
 
 # Memory v2 retrieval.  Kept here so ranking can be tuned without touching SQL.
 MEMORY_RECALL_LIMIT: int = 5
+MEMORY_MIN_COSINE: float = 0.80
 MEMORY_CONTEXT_CHAR_BUDGET: int = 2_500
 MEMORY_WORKING_CONTEXT_CHAR_BUDGET: int = 2_500
 MEMORY_RECENT_CONVERSATION_TURNS: int = 5

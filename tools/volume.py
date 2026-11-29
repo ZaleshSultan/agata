@@ -86,7 +86,7 @@ def control_volume(
         if step is not None:
             step = _to_int(step, "step")
 
-        if action not in {"volume_set", "volume_up", "volume_down"}:
+        if action not in {"volume_get", "volume_set", "volume_up", "volume_down"}:
             return _tool_result(False, error=f"Неизвестное действие громкости: {action}")
 
         if level is not None and not MIN_VOLUME <= level <= MAX_VOLUME:
@@ -96,6 +96,8 @@ def control_volume(
 
         endpoint_volume = _get_endpoint_volume()
         current = _current_volume_percent(endpoint_volume)
+        if action == "volume_get":
+            return _tool_result(True, action=action, volume=current)
 
         if action == "volume_set":
             if level is None:
@@ -108,8 +110,9 @@ def control_volume(
 
         target = _clamp_percent(int(target))
         _set_volume_percent(endpoint_volume, target)
+        actual = _current_volume_percent(endpoint_volume)
         logger.info("[TOOL] volume action=%s current=%s target=%s", action, current, target)
-        return _tool_result(True, action=action, previous=current, volume=target)
+        return _tool_result(abs(actual-target) <= 1, action=action, previous=current, volume=actual)
     except Exception as exc:
         logger.error("Error adjusting volume: %s", exc, exc_info=True)
         return _tool_result(False, error=f"Не удалось изменить громкость: {exc}")

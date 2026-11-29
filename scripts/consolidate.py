@@ -1,7 +1,8 @@
-"""CLI entry point for Memory v2 consolidation.
+"""CLI entry point for desktop memory consolidation.
 
 Legacy diary data is migrated automatically by MemoryRepository.  Consolidated
 episodes remain ACTIVE; `consolidated_at` means processed, never hidden.
+Use the Telegram maintenance worker for its separate owner data directory.
 """
 
 import logging

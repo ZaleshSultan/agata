@@ -18,6 +18,7 @@ from typing import Any, Callable
 from tools import calc
 from tools import content_play
 from tools import datetime_tool
+from tools import lifeos
 from tools import memory as memory_tools
 from tools import osint as osint_tools
 from tools import reminder
@@ -32,6 +33,12 @@ logger = logging.getLogger(__name__)
 # Формат: name -> {"function": callable, "schema": dict, "requires_confirmation": bool}
 
 _REGISTRY: dict[str, dict[str, Any]] = {
+    # LifeOS учебный план — один маршрут, только чтение владельцем токена.
+    "get_study_coach": {
+        "function": lifeos.get_study_coach,
+        "schema": lifeos.TOOL_DEFINITION,
+        "requires_confirmation": False,
+    },
     # Калькулятор
     "calculate": {
         "function": calc.calculate,
@@ -91,6 +98,11 @@ _REGISTRY: dict[str, dict[str, Any]] = {
         "function": osint_tools.investigate_person,
         "schema": osint_tools.TOOL_DEFINITION,
         "requires_confirmation": osint_tools.TOOL_DEFINITION["requires_confirmation"],
+    },
+    "compare_public_profiles": {
+        "function": osint_tools.compare_public_profiles,
+        "schema": osint_tools.COMPARE_DEFINITION,
+        "requires_confirmation": False,
     },
     # Веб-поиск
     "web_search": {

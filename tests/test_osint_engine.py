@@ -39,3 +39,31 @@ def test_agata_bridge_exposes_one_structured_result() -> None:
     from tools.osint import investigate_person
     with patch("tools.osint.investigate", new=AsyncMock(return_value={"success": True, "investigation_id": "test"})):
         assert json.loads(investigate_person("neo"))["investigation_id"] == "test"
+
+
+def test_phone_report_reaches_bridge_without_web_search(tmp_path: Path) -> None:
+    from tools.osint import investigate_person
+
+    engine = OSINTEngine(storage=InvestigationStorage(tmp_path))
+    with patch("tools.osint.investigate", engine.investigate), patch.object(
+        engine.collectors["web"], "collect", new_callable=AsyncMock
+    ) as web:
+        response = json.loads(investigate_person("+1 (202) 555-0143", depth="deep"))
+        web.assert_not_awaited()
+
+    assert response["success"] and response["entities_found"] == 1
+    assert "+12025550143" in response["summary"]
+    assert response["source_url"] == "https://github.com/google/libphonenumber"
+    report = Path(response["report_path"])
+    assert "+12025550143" in report.read_text(encoding="utf-8")
+    data = json.loads((report.parent / "investigation.json").read_text(encoding="utf-8"))
+    assert data["target_type"] == "phone" and data["metrics"]["requests"] == 0
+
+
+def test_phone_collector_validates_original_target(tmp_path: Path) -> None:
+    from tools.osint import investigate_person
+
+    engine = OSINTEngine(storage=InvestigationStorage(tmp_path))
+    with patch("tools.osint.investigate", engine.investigate):
+        response = json.loads(investigate_person("abc+1 (202) 555-0143", target_type="phone"))
+    assert not response["success"] and response["error"]

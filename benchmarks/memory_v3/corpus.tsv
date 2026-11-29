@@ -1,0 +1,46 @@
+lang	topic	content	answer	query	paraphrase
+ru	Маяк	Для проекта Маяк складские этикетки печатаем на янтарной бумаге.	янтарной	Какого цвета бумага для этикеток Маяк?	На чём распечатать складские наклейки?
+ru	Маяк	Инвентаризация Маяк начинается по средам в 07:15.	07:15	Во сколько начинается инвентаризация Маяк?	Когда пересчитывают запасы на складе?
+ru	Маяк	Выгрузка остатков Маяк использует формат Parquet.	Parquet	В каком формате выгрузка остатков Маяк?	Расширение файла с балансом склада?
+ru	Лён	Каталог образцов Лён хранится в синем шкафу.	синем шкафу	Где находится каталог образцов Лён?	В какой шкаф убрали справочник тканей?
+ru	Лён	Для коллекции Лён установлен припуск шва восемь миллиметров.	восемь миллиметров	Какой припуск шва у коллекции Лён?	Сколько оставить у края ткани перед строчкой?
+ru	Лён	Лён проходит проверку выцветания под лампой Aurora.	Aurora	Под какой лампой Лён проверяют на выцветание?	Как называется светильник для теста стойкости цвета?
+ru	Орбита	В Орбита телеметрия спутника сохраняется каждые семнадцать секунд.	семнадцать	Как часто Орбита сохраняет телеметрию?	Каков интервал записи показаний спутника?
+ru	Орбита	Отчёты Орбита подписывает координатор Ива.	Ива	Кто подписывает отчёты Орбита?	Имя координатора, который утверждает спутниковые отчеты?
+ru	Орбита	Для Орбита резервная радиочастота равна 142 МГц.	142	Какая резервная радиочастота у Орбита?	На сколько мегагерц переключить запасной передатчик?
+ru	Кварц	У сервиса Кварц окно обновления начинается в пятницу ночью.	пятницу	Когда у Кварц окно обновления?	На какой день поставили ночной релиз сервиса?
+ru	Кварц	Кварц проверяет резервные копии командой verify-slate.	verify-slate	Какой командой Кварц проверяет резервные копии?	Что запустить для проверки бэкапа?
+ru	Кварц	Кварц хранит журналы диагностики девять суток.	девять	Сколько суток Кварц хранит журналы?	Когда истекает срок хранения диагностических логов?
+ru	Парус	На регате Парус запасные вёсла лежат в отсеке Лима.	Лима	В каком отсеке Парус хранит запасные вёсла?	Где искать дополнительные вёсла для лодки?
+ru	Парус	Для гонки Парус точка сбора находится у маяка Силт.	Силт	У какого маяка точка сбора Парус?	Где встречаемся перед стартом регаты?
+ru	Парус	Сигнал финиша Парус подают фиолетовым флагом.	фиолетовым	Каким флагом обозначают финиш Парус?	Какого цвета полотнище поднимут в конце гонки?
+kk	Самал	Самал жобасында тұқым үлгілері жасыл сөреде сақталады.	жасыл	Самал тұқым үлгілерін қай сөреде сақтайды?	Дән салынған сөренің түсі қандай?
+kk	Самал	Самал жылыжайында суару уақыты таңғы 06:40.	06:40	Самал жылыжайында суару уақыты қашан?	Көшеттерге нешеде су беріледі?
+kk	Самал	Самал тобы топырақ ылғалын «Тамшы» датчигімен өлшейді.	Тамшы	Самал топырақ ылғалын қандай датчикпен өлшейді?	Жердің дымқылдығын бақылайтын құралдың атауы қандай?
+kk	Бұлақ	Бұлақ бекеті судың сынамасын сейсенбі күні алады.	сейсенбі	Бұлақ бекеті сынаманы қай күні алады?	Судың үлгісін алатын аптаның күні?
+kk	Бұлақ	Бұлақ зертханасы сынама бөтелкесіне ақ жапсырма жапсырады.	ақ	Бұлақ бөтелкесінің жапсырмасы қандай түсті?	Су құтыларын таңбалау үшін қай түс керек?
+kk	Бұлақ	Бұлақ экспедициясының қайығы Қамыс айлағына байланады.	Қамыс	Бұлақ қайығы қай айлаққа байланады?	Су зерттеушілерінің көлігі тоқтайтын жер қалай аталады?
+kk	Шырақ	Шырақ сахнасындағы басты шамның қуаты 180 ватт.	180	Шырақ сахнасындағы шамның қуаты қанша?	Қойылымның негізгі жарығына неше ватт қажет?
+kk	Шырақ	Шырақ көрермені залға батыс есіктен кіреді.	батыс	Шырақ көрермені қай есіктен кіреді?	Көрме залының кіреберісі қай жақта?
+kk	Шырақ	Шырақ репетициясының дыбыс режиссері — Айсәуле.	Айсәуле	Шырақ репетициясының дыбыс режиссері кім?	Дайындықтағы дыбысқа кім жауапты?
+kk	Қарлығаш	Қарлығаш картасы биіктікті метрмен көрсетеді.	метрмен	Қарлығаш картасы биіктікті қандай бірлікпен көрсетеді?	Жер бедерінің биіктігі немен өлшенеді?
+kk	Қарлығаш	Қарлығаш ұшқыштары қосалқы батареяны көк сандыққа салады.	көк	Қарлығаш қосалқы батареяны қай сандыққа салады?	Ұшқыштардың артық қуат көзі қай түсті жәшікте?
+kk	Қарлығаш	Қарлығаш бағытының бұрылыс нүктесі — Күміс төбе.	Күміс	Қарлығаш бағытының бұрылыс нүктесі қайда?	Ұшу бағыты өзгеретін төбенің аты?
+kk	Қоңыр	Қоңыр шеберханасы балшықты 940 градуста күйдіреді.	940	Қоңыр балшықты неше градуста күйдіреді?	Керамика пешінің жұмыс температурасы қанша?
+kk	Қоңыр	Қоңыр ыдыстарының таңбасы — қос шеңбер.	қос шеңбер	Қоңыр ыдыстарының таңбасы қандай?	Құмыраның түбіндегі белгі қалай көрінеді?
+kk	Қоңыр	Қоңыр көрмесінің ашылуы 14 сәуірге белгіленген.	14 сәуір	Қоңыр көрмесінің ашылуы қашан?	Қыш бұйымдарының көрмесі сәуірдің қай күні басталады?
+en	Willow	The Willow kiln controller records each firing as a CBOR file.	CBOR	Which file format does the Willow kiln controller record?	How is the pottery firing log serialized?
+en	Willow	Willow glazes are mixed with distilled water at room temperature.	distilled water	What liquid is mixed into Willow glazes?	What should the potter add to thin the glaze?
+en	Willow	The Willow workshop keeps replacement hinges in drawer Opal.	Opal	Which drawer holds the Willow replacement hinges?	Where should I look for spare workshop door hardware?
+en	Kestrel	Kestrel survey flights begin at the East Gate.	East Gate	Where do Kestrel survey flights begin?	At which entrance should the survey pilot report?
+en	Kestrel	The Kestrel altitude alarm sounds at 83 metres.	83	At what height does the Kestrel altitude alarm sound?	What elevation triggers the aircraft warning?
+en	Kestrel	Kestrel pilots archive flight tracks in GeoJSON.	GeoJSON	Which format archives Kestrel flight tracks?	How are the survey aircraft routes saved?
+en	Copper	Copper shipments receive a triangular violet seal.	triangular violet	Which seal goes on Copper shipments?	What shape and colour is the outbound parcel stamp?
+en	Copper	The Copper returns desk closes at 16:35.	16:35	When does the Copper returns desk close?	What is the deadline for taking back parcels?
+en	Copper	Copper invoice numbers begin with the prefix ZEL.	ZEL	What prefix begins Copper invoice numbers?	Which letters start the parcel billing reference?
+en	Reed	Reed rehearsal recordings stay on disk for eleven days.	eleven	How long are Reed rehearsal recordings retained?	When are the archived practice tracks discarded?
+en	Reed	The Reed ensemble tunes its oboe to 442 hertz.	442	What frequency does the Reed ensemble tune its oboe to?	What tuning pitch do the musicians use?
+en	Reed	Reed concert scores are kept in a folder marked Juniper.	Juniper	Which folder holds the Reed concert scores?	What word is written on the sheet music binder?
+en	Glacier	Glacier temperature sensors are calibrated in an ice bath.	ice bath	How are Glacier temperature sensors calibrated?	What reference is used to check the cold-room probes?
+en	Glacier	Glacier transfers ice cores in insulated cedar crates.	cedar crates	What containers carry the Glacier ice cores?	Which boxes protect the frozen samples in transit?
+en	Glacier	The Glacier sample manifest is signed by Rowan.	Rowan	Who signs the Glacier sample manifest?	Which person authorizes the frozen sample inventory?

@@ -1,0 +1,30 @@
+{
+  "cameras": [
+    {
+      "id": "room",
+      "device": 0,
+      "zone": "Личная комната",
+      "consent": false,
+      "photo_consent": false,
+      "masks": []
+    }
+  ],
+  "vision": {
+    "cpu_threads": 2,
+    "max_rss_mb": 1024,
+    "max_vram_mb": 5120,
+    "max_cpu_percent": 85,
+    "min_free_ram_mb": 1024,
+    "idle_interval": 1.0,
+    "active_interval": 0.35,
+    "vlm_cooldown": 60,
+    "vlm_model": "qwen3-vl:2b"
+  },
+  "sensors": {"windows_session": true, "door": false},
+  "photos_enabled": false,
+  "memory_enabled": false,
+  "deadlines_enabled": false,
+  "allowed_apps": [],
+  "retention_days": 7,
+  "welcome": {"enabled": false}
+}

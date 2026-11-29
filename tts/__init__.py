@@ -31,6 +31,8 @@ __all__ = [
     "start",
     "stop",
     "enqueue",
+    "interrupt",
+    "is_playing",
     "speak",
     "speak_confirmation",
     "is_speaking",
@@ -72,6 +74,15 @@ def enqueue(text: str) -> None:
 def speak(text: str) -> None:
     """Озвучить текст через TTS (совместимость: очередь + ожидание)."""
     _get_manager().speak(text)
+
+
+def interrupt() -> None:
+    if _manager is not None:
+        _manager.interrupt()
+
+
+def is_playing() -> bool:
+    return _manager is not None and _manager.is_playing()
 
 
 def speak_confirmation(text: str) -> None:

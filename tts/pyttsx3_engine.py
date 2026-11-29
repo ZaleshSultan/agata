@@ -9,7 +9,7 @@ TTSManager гарантирует это — все вызовы идут из �
 import logging
 
 import config
-from tts.base import BaseTTSEngine
+from tts.base import BaseTTSEngine, audible_output, playback_cancelled
 
 logger = logging.getLogger(__name__)
 
@@ -52,8 +52,29 @@ class PyTTSx3Engine(BaseTTSEngine):
         """Синтез и воспроизведение через pyttsx3."""
         self._ensure_engine()
         assert self._engine is not None
+        with audible_output():
+            self._play_text(text)
+
+    def _play_text(self, text: str) -> None:
+        cancel = playback_cancelled.get()
+        if cancel is None:
+            self._engine.say(text)
+            self._engine.runAndWait()
+            return
+        if cancel.is_set():
+            return
+        # SAPI's COM objects and message pump belong to this worker thread.
         self._engine.say(text)
-        self._engine.runAndWait()
+        self._engine.startLoop(False)
+        try:
+            self._engine.iterate()
+            while self._engine.isBusy():
+                if cancel.wait(0.02):
+                    self._engine.stop()
+                    break
+                self._engine.iterate()
+        finally:
+            self._engine.endLoop()
 
     def shutdown(self) -> None:
         """Остановить pyttsx3 движок."""
